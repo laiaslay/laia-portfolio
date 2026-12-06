@@ -53,6 +53,24 @@ const props = defineProps<{
 }>();
 
 const carousel = ref<HTMLElement | null>(null);
+const player = ref<HTMLDialogElement | null>(null);
+const selectedProject = ref<Project | null>(null);
+let returnFocus: HTMLElement | null = null;
+function openProject(href: string) {
+ const project = props.projects.find(p => new URL(p.url, window.location.origin).href === new URL(href, window.location.origin).href);
+ if (!project || !isDirectVideo(project.videoUrl) || !player.value) { window.location.assign(href); return; }
+ returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+ selectedProject.value = project;
+ player.value.showModal();
+}
+function closePlayer() { player.value?.close(); }
+function resetPlayer() { selectedProject.value = null; returnFocus?.focus(); returnFocus = null; }
+function cardClick(event: MouseEvent) {
+ if (shouldCancelCarouselClick.value) { handleProjectClick(event); return; }
+ if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+ const a = event.currentTarget as HTMLAnchorElement;
+ event.preventDefault(); openProject(a.href);
+}
 const activeSectionId = ref('');
 const isDraggingCarousel = ref(false);
 const shouldCancelCarouselClick = ref(false);
@@ -112,7 +130,7 @@ function isDirectVideo(url?: string) {
     return false;
   }
 
-  return /\.(mp4|webm|mov|m4v)(?:[?#].*)?$/i.test(url) || url.startsWith('/uploads/');
+  return /res\.cloudinary\.com\/[^/]+\/video\/upload\//i.test(url) || /\.(mp4|webm|mov|m4v)(?:[?#].*)?$/i.test(url) || url.startsWith('/uploads/');
 }
 
 function hasThumbnail(project: Project) {
@@ -127,11 +145,10 @@ function preparePreview(event: Event) {
   }
 
   const duration = video.duration;
-  const previewLength = Math.min(duration, 3 + Math.random() * 2);
+  const previewLength = Math.min(duration, 4);
   const maxStart = Math.max(0, duration - previewLength - 0.25);
   const lower = Math.min(maxStart, duration * 0.25);
-  const upper = Math.min(maxStart, Math.max(lower, duration * 0.68));
-  const previewStart = upper > lower ? lower + Math.random() * (upper - lower) : lower;
+  const previewStart = lower;
 
   video.dataset.previewStart = previewStart.toFixed(2);
   video.dataset.previewLength = previewLength.toFixed(2);
@@ -251,7 +268,7 @@ function stopCarouselDrag(event: PointerEvent) {
     if (activeCarouselNewTab || event.metaKey || event.ctrlKey) {
       window.open(activeCarouselHref, '_blank', 'noopener');
     } else {
-      window.location.assign(activeCarouselHref);
+      openProject(activeCarouselHref);
     }
 
     window.setTimeout(() => {
@@ -392,7 +409,7 @@ onBeforeUnmount(() => {
             class="project-card project-card-vertical"
             :href="project.url"
             draggable="false"
-            @click="handleProjectClick"
+            @click="cardClick"
             @dragstart.prevent
             @mouseenter="playPreview"
             @mouseleave="stopPreview"
@@ -440,6 +457,7 @@ onBeforeUnmount(() => {
             :key="project.url"
             class="project-card project-card-horizontal"
             :href="project.url"
+            @click="cardClick"
             @mouseenter="playPreview"
             @mouseleave="stopPreview"
             @focusin="playPreview"
@@ -478,5 +496,21 @@ onBeforeUnmount(() => {
         </div>
       </div>
     </div>
+    <dialog ref="player" class="retro-player" aria-labelledby="retro-player-title" @close="resetPlayer" @click.self="closePlayer">
+      <div v-if="selectedProject" class="player-window">
+        <div class="player-bar"><span id="retro-player-title">▶ LAIA STUDIO MEDIA PLAYER</span><button type="button" aria-label="Cerrar reproductor" @click="closePlayer">×</button></div>
+        <div class="player-inner">
+          <video :src="selectedProject.videoUrl" :poster="selectedProject.thumbnail" controls playsinline preload="metadata" />
+          <div class="player-info"><div><strong>{{ selectedProject.title }}</strong><p>{{ selectedProject.client }} · {{ selectedProject.format }}</p></div><a :href="selectedProject.url">Ver proyecto completo ↗</a></div>
+        </div>
+      </div>
+    </dialog>
   </section>
 </template>
+<style scoped>
+.retro-player{padding:0;border:1px solid #c9b6ff;border-radius:8px;width:min(760px,94vw);max-height:92dvh;background:var(--surface);color:var(--text);box-shadow:0 24px 100px #0009;overflow:auto}
+.retro-player::backdrop{background:#100b18d9;backdrop-filter:blur(8px)}
+.player-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;background:linear-gradient(#ead8ff,#b69add 46%,#8963b6 52%,#6e478f);color:#281537;font:600 11px var(--font-mono)}
+.player-bar button{background:linear-gradient(#fff0fb,#c6a9e5);border:1px solid #66478a;border-radius:3px;color:#2d203c;font-size:20px;line-height:1;cursor:pointer}
+.player-inner{padding:12px}.player-inner video{width:100%;max-height:65dvh;object-fit:contain;background:#000}.player-info{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 4px 4px}.player-info strong{font:700 1.6rem var(--font-display)}.player-info p{margin:4px 0;color:var(--muted);font-size:.8rem}.player-info a{color:var(--accent-secondary);text-decoration:underline;font-size:.85rem}
+</style>
