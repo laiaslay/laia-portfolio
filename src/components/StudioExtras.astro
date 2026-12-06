@@ -1,0 +1,38 @@
+---
+const experiments = [
+  { title: 'Edit Rhythm', type: 'Kinetic typography', description: 'Tipografía, cortes y sincronía con sonido.', style: 'rhythm' },
+  { title: 'Laia Studio OS', type: 'UI motion', description: 'Ventanas retro, cursores y timelines animadas.', style: 'os' },
+  { title: 'Podcast Graphics Pack', type: 'Broadcast design', description: 'Identidad ficticia: cabecera, rótulos y transiciones.', style: 'pod' },
+  { title: 'Spec Beauty Promo', type: 'Concept advertising', description: 'Producto ficticio, composición editorial y grafismo.', style: 'beauty' },
+  { title: 'Audio Reactive Titles', type: 'Sound & motion', description: 'Tipografía y formas sincronizadas con audio.', style: 'audio' },
+  { title: '2D to 3D', type: 'Visual research', description: 'Transformaciones de forma, volumen y material.', style: 'shape' },
+];
+const services = [
+  ['01', 'Social media', 'Reels, TikToks, Shorts y adaptación de formatos.'],
+  ['02', 'Branded content', 'Edición creativa de contenido audiovisual para marcas.'],
+  ['03', 'Podcast & long form', 'Montaje de episodios, entrevistas y selección de clips.'],
+  ['04', 'Motion & postproducción', 'Grafismos, subtítulos, sonido y recursos visuales.'],
+];
+---
+<section id="motion-lab" class="studio-section">
+  <p class="eyebrow">Laboratorio creativo / 01</p>
+  <div class="studio-heading"><h2>Motion <em>Lab.</em></h2><p>Exploraciones personales de motion graphics y edición creativa. Son pruebas no comerciales, concebidas para experimentar con flujos de trabajo asistidos por IA y Codex.</p></div>
+  <div class="lab-grid">
+    {experiments.map((item, i) => <article class="lab-card">
+      <div class:list={['lab-art', item.style]} aria-hidden="true"><span class="lab-index">TEST_0{i+1}</span><span class="lab-symbol">{['CUT','▣','ON AIR','FORM','≋','◈'][i]}</span><span class="lab-state">CONCEPT / 2026</span></div>
+      <div class="lab-info"><small>{item.type} · Concepto pendiente de producción</small><h3>{item.title}</h3><p>{item.description}</p></div>
+    </article>)}
+  </div>
+</section>
+<section id="services" class="studio-section">
+  <p class="eyebrow">Freelance / 02</p><div class="studio-heading"><h2>¿Qué <em>editamos?</em></h2><p>Desde el material bruto hasta la pieza final, con criterio narrativo y atención al detalle.</p></div>
+  <div class="service-grid">{services.map(([num,title,description]) => <article><span>{num} /</span><h3>{title}</h3><p>{description}</p></article>)}</div>
+  <a class="button button-primary" href="#contact">Hablemos de tu proyecto ↗</a>
+</section>
+<style>
+.studio-section{width:min(100%,var(--max));margin:auto;padding:clamp(54px,8vw,110px) var(--gutter);border-top:1px solid var(--line)}
+.studio-heading{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:24px;margin:18px 0 34px}
+.studio-heading h2{font:800 clamp(3rem,8vw,7rem)/.9 var(--font-display);margin:0}.studio-heading em{font-style:normal;color:var(--rec)}.studio-heading p,.lab-info p,.service-grid p{color:var(--muted);line-height:1.6;margin:0}
+.lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.lab-card,.service-grid article{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}.lab-art{aspect-ratio:16/10;display:grid;place-items:center;position:relative;overflow:hidden;color:#fff;background:#252339}.lab-index,.lab-state{position:absolute;font:11px var(--font-mono);left:14px;top:12px}.lab-state{top:auto;bottom:12px}.lab-symbol{font:800 clamp(2rem,5vw,4.5rem) var(--font-display);letter-spacing:-.04em}.rhythm{background:#c53032}.os{background:#3c4b8a}.pod{background:#533762}.beauty{background:#7d4a5a}.audio{background:#20594e}.shape{background:#3b3d40}.lab-info{padding:18px}.lab-info small,.service-grid span{font:11px var(--font-mono);color:var(--muted)}.lab-info h3,.service-grid h3{font:700 1.8rem var(--font-display);margin:8px 0}.service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px}.service-grid article{padding:22px}
+@media(max-width:850px){.lab-grid,.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.studio-heading,.lab-grid,.service-grid{grid-template-columns:1fr}}
+</style>
