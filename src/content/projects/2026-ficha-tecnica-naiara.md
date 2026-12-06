@@ -1,7 +1,7 @@
 ---
 published: true
 featured: false
-order: 10
+order: 2.5
 workPlacement: vertical
 workSection: codigo-nuevo
 title: Ficha Técnica - Naiara

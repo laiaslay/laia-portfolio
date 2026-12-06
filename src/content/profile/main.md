@@ -74,7 +74,7 @@ timelineItems:
     title: Crisàlide
     text: Contenidos digitales para redes, realización y edición de piezas para
       formatos actuales.
-  - date: 2023 — ahora
+  - date: 2023 - 2026
     title: Código Nuevo
     text: Edición de vídeo para RRSS y podcasts.
   - date: Formación
