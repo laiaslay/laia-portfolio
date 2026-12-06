@@ -3,6 +3,7 @@ import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import Hero from '../components/Hero.astro';
+import StudioExtras from '../components/StudioExtras.astro';
 import WorkGrid from '../components/WorkGrid.vue';
 
 const profile = await getEntry('profile', 'main');
@@ -145,6 +146,8 @@ const marqueeLoopItems = Array.from({ length: 4 }, () => marqueeItems).flat();
       }}
       client:load
     />
+
+    <StudioExtras />
 
     <section class="about-section" aria-label="Perfil">
       <span id="profile" class="scroll-anchor" aria-hidden="true"></span>
