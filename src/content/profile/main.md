@@ -46,6 +46,7 @@ marqueeItems:
   - Reels / TikToks
   - Photoshop
   - Postproducción
+  - Blender
 workEyebrow: Trabajos seleccionados
 workTitle: El trabajo habla en movimiento.
 workBlockLabel: Bloque de trabajo
@@ -102,5 +103,6 @@ tools:
   - DaVinci Resolve
   - After Effects
   - Illustrator y Photoshop
+  - Blender
 ---
 .
