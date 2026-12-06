@@ -1,24 +1,24 @@
 :root {
-  --bg: #070708;
-  --bg-soft: #0c0c10;
-  --surface: #121216;
-  --text: #f2f1ec;
-  --muted: #8b8b95;
-  --faint: #55555e;
-  --line: rgba(242, 241, 236, 0.1);
-  --line-strong: rgba(242, 241, 236, 0.22);
-  --rec: #ff3b30;
-  --rec-dim: rgba(255, 59, 48, 0.14);
-  --rec-glow: rgba(255, 59, 48, 0.32);
-  --body-glow-rec: rgba(255, 59, 48, 0.07);
-  --body-glow-cool: rgba(120, 120, 255, 0.045);
-  --header-bg: rgba(7, 7, 8, 0.72);
-  --scrollbar-thumb: #2a2a31;
-  --selection-text: #fff;
-  --hero-stroke: rgba(242, 241, 236, 0.55);
-  --surface-tint: rgba(242, 241, 236, 0.035);
-  --text-soft: rgba(242, 241, 236, 0.82);
-  --text-softer: rgba(242, 241, 236, 0.78);
+  --bg: #120F17;
+  --bg-soft: #1C1625;
+  --surface: #241C2F;
+  --text: #F8F2ED;
+  --muted: #B8AFC0;
+  --faint: #92859F;
+  --line: #342B40;
+  --line-strong: rgba(167, 139, 250, 0.32);
+  --rec: #FF4FA3;
+  --rec-dim: rgba(255, 79, 163, 0.14);
+  --rec-glow: rgba(255, 79, 163, 0.34);
+  --body-glow-rec: rgba(255, 79, 163, 0.11);
+  --body-glow-cool: rgba(167, 139, 250, 0.10);
+  --header-bg: rgba(18, 15, 23, 0.82);
+  --scrollbar-thumb: #4B3B59;
+  --selection-text: #120F17;
+  --hero-stroke: #A78BFA;
+  --surface-tint: rgba(167, 139, 250, 0.06);
+  --text-soft: rgba(248, 242, 237, 0.84);
+  --text-softer: rgba(248, 242, 237, 0.78);
   --elevated-shadow: rgba(0, 0, 0, 0.55);
   --deep-shadow: rgba(0, 0, 0, 0.6);
   --max: 1480px;
@@ -32,32 +32,40 @@
   font-family: var(--font-body);
   color: var(--text);
   background: var(--bg);
+  --accent-secondary: #A78BFA;
+  --accent-soft: #C9B6FF;
+  --button-ink: #120F17;
+  --accent-hover: #FF75B8;
 }
 
 :root[data-theme='light'] {
-  --bg: #f4f1eb;
-  --bg-soft: #ebe6dc;
-  --surface: #fffaf2;
-  --text: #171716;
-  --muted: #5f5c56;
-  --faint: #8a8479;
-  --line: rgba(24, 22, 19, 0.12);
-  --line-strong: rgba(24, 22, 19, 0.24);
-  --rec: #d9402a;
-  --rec-dim: rgba(217, 64, 42, 0.12);
-  --rec-glow: rgba(217, 64, 42, 0.24);
-  --body-glow-rec: rgba(217, 64, 42, 0.07);
-  --body-glow-cool: rgba(48, 73, 105, 0.055);
-  --header-bg: rgba(244, 241, 235, 0.78);
-  --scrollbar-thumb: #c7c0b5;
+  --bg: #F8F2F7;
+  --bg-soft: #F1E8F4;
+  --surface: #FFFAFC;
+  --text: #241C2F;
+  --muted: #65576D;
+  --faint: #766581;
+  --line: #DED0E5;
+  --line-strong: #C0AED3;
+  --rec: #B51B69;
+  --rec-dim: rgba(181, 27, 105, 0.12);
+  --rec-glow: rgba(181, 27, 105, 0.23);
+  --body-glow-rec: rgba(255, 79, 163, 0.08);
+  --body-glow-cool: rgba(167, 139, 250, 0.10);
+  --header-bg: rgba(248, 242, 247, 0.88);
+  --scrollbar-thumb: #C0AED3;
   --selection-text: #fff;
-  --hero-stroke: rgba(24, 22, 19, 0.48);
-  --surface-tint: rgba(24, 22, 19, 0.035);
+  --hero-stroke: #6944B5;
+  --surface-tint: rgba(105, 68, 181, 0.05);
   --text-soft: rgba(24, 22, 19, 0.82);
   --text-softer: rgba(24, 22, 19, 0.78);
   --elevated-shadow: rgba(65, 54, 41, 0.18);
   --deep-shadow: rgba(65, 54, 41, 0.22);
   color-scheme: light;
+  --accent-secondary: #6944B5;
+  --accent-soft: #7956BC;
+  --button-ink: #FFFFFF;
+  --accent-hover: #971456;
 }
 
 * {
@@ -836,8 +844,8 @@ button {
 }
 
 .work-section-tab.active {
-  background: rgba(255, 59, 48, 0.12);
-  border-color: rgba(255, 59, 48, 0.62);
+  background: color-mix(in srgb, var(--rec) 12%, transparent);
+  border-color: color-mix(in srgb, var(--rec) 62%, transparent);
 }
 
 .work-section-tab span {
@@ -968,11 +976,11 @@ button {
 .project-card:hover,
 .project-card:focus-visible {
   transform: translateY(-6px);
-  border-color: rgba(255, 59, 48, 0.55);
+  border-color: color-mix(in srgb, var(--rec) 55%, transparent);
   box-shadow:
     0 24px 60px var(--elevated-shadow),
-    0 0 0 1px rgba(255, 59, 48, 0.2),
-    0 12px 48px rgba(255, 59, 48, 0.12);
+    0 0 0 1px color-mix(in srgb, var(--rec) 20%, transparent),
+    0 12px 48px color-mix(in srgb, var(--rec) 12%, transparent);
 }
 
 .project-media {
@@ -1047,7 +1055,7 @@ button {
   border-radius: 999px;
   background: rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 59, 48, 0.5);
+  border: 1px solid color-mix(in srgb, var(--rec) 50%, transparent);
   color: var(--text);
 }
 
@@ -1707,3 +1715,13 @@ button {
     padding-bottom: 34px;
   }
 }
+
+/* Studio palette: pink for primary actions, lavender for interaction. */
+.button-primary { color: var(--button-ink); background: var(--rec); border-color: var(--rec); }
+.button-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.button-secondary:hover, .theme-toggle:hover, .theme-toggle:focus-visible { border-color: var(--accent-secondary); }
+.project-card:hover, .project-card:focus-visible { border-color: var(--accent-secondary); box-shadow: 0 24px 60px var(--elevated-shadow), 0 0 0 1px color-mix(in srgb, var(--accent-secondary) 30%, transparent); }
+.work-section-tab.active { border-color: var(--accent-secondary); background: color-mix(in srgb, var(--accent-secondary) 12%, transparent); }
+.monitor-waveform i { background: var(--accent-secondary); }
+.monitor-caption strong, .project-content strong, .project-badge { color: #F8F2ED; }
+:focus-visible { outline: 2px solid var(--accent-secondary); outline-offset: 4px; }
