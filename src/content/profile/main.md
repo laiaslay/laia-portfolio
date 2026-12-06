@@ -1,12 +1,10 @@
 ---
 name: Laia Serrano
-role: Editora de vídeo especializada en RRSS
+role: Editora de vídeo freelance
 location: Barcelona
 email: laia.serrano25@gmail.com
 linkedinUrl: https://www.linkedin.com/in/laia-serrano-valdivia/
-tagline: Profesional del sector audiovisual, formada en cine digital y
-  especializada en guion. Actualmente estoy ampliando mis conocimientos como VFX
-  Specialist.
+tagline: Transformo ideas y material audiovisual en contenido con ritmo, personalidad e intención.
 shortBio: >-
   Llevo más de tres años editando contenido para redes sociales y, con el
   tiempo, mi trabajo ha ido más allá de la edición: también desarrollo ideas,
@@ -14,21 +12,21 @@ shortBio: >-
 
 
   Mi formación en marketing me ayuda a entender mejor a las audiencias y a crear contenido con intención, pero donde realmente está mi pasión es en el mundo audiovisual.
-availability: Disponible para edición, adaptación de piezas y contenido digital.
+availability: ¿Tienes un proyecto en mente?
 navWorkLabel: Trabajos
 navProfileLabel: Perfil
 navContactLabel: Contacto
 headerStatusLabel: REC · Disponible
-heroEyebrow: Contenido digital · Edición para RRSS · 9:16 / 16:9
+heroEyebrow: Freelance video editor · Barcelona · Remote
 heroStats:
   - value: +3 años
     label: editando vídeos para redes
   - value: Formatos
     label: vertical y podcast
-  - value: VFX
-    label: en formación
+  - value: End to end
+    label: idea, edición y entrega
 primaryCtaLabel: Ver trabajos
-secondaryCtaLabel: Contacto
+secondaryCtaLabel: Hablemos
 heroMediaMode: project
 heroProject: codigo-nuevo-rrss
 monitorStatusVideo: REC
@@ -36,7 +34,7 @@ monitorStatusImage: FRAME
 monitorFallback: Selected work
 monitorBottomLeft: REEL
 monitorFpsLabel: 24 fps
-monitorFrameRate: 60
+monitorFrameRate: 24
 marqueeItems:
   - Edición de vídeo
   - Premiere
@@ -77,7 +75,7 @@ timelineItems:
       formatos actuales.
   - date: 2023 — ahora
     title: Código Nuevo
-    text: Edición de vídeo para RRSS y podcasts..
+    text: Edición de vídeo para RRSS y podcasts.
   - date: Formación
     title: Cine digital, guion y VFX
     text: SAE Institute Barcelona, Showrunners, certificaciones Blackmagic Design y
