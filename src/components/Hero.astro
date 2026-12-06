@@ -33,9 +33,11 @@ const heroStats = profile.heroStats.length > 0
 <section class="hero-shell">
   <div class="hero-copy" aria-labelledby="hero-heading">
     <p class="eyebrow">{profile.heroEyebrow}</p>
-    <h1 id="hero-heading">
+    <h1 id="hero-heading" class="studio-name">
       {firstName}
       {lastName && <em>{lastName}</em>}
+      <span class="name-orbit" aria-hidden="true"></span>
+      <span class="name-sparkle" aria-hidden="true">✦</span>
     </h1>
     <p class="hero-role">
       <strong>{profile.role}.</strong>
@@ -54,6 +56,7 @@ const heroStats = profile.heroStats.length > 0
       <a class="button button-secondary" href="#contact">{profile.secondaryCtaLabel}</a>
     </div>
     <div class="edit-timeline" aria-hidden="true">
+      <div class="retro-editor-title"><span>✦ LAIA STUDIO / EDIT SESSION</span><span>_ □ ×</span></div>
       <div class="edit-ruler"><span>SEQUENCE_01</span><span>00:05</span><span>00:10</span><span>00:15</span></div>
       <div class="edit-tracks">
         <div class="edit-track"><b>V2</b><i>TYPOGRAPHY</i><i>GRAPHICS</i><i>FX</i></div>
@@ -67,6 +70,7 @@ const heroStats = profile.heroStats.length > 0
 
   <div class="hero-monitor" aria-label="Trabajo destacado">
     <div class="monitor-frame">
+      <div class="retro-editor-title"><span>MEDIA PLAYER / 01</span><span aria-hidden="true">_ □ ×</span></div>
       <div class="monitor-topbar">
         <span class="rec-label">
           <i class="rec-dot"></i>
@@ -118,7 +122,7 @@ const heroStats = profile.heroStats.length > 0
       const h = Math.floor(elapsed / 3600);
       const m = Math.floor((elapsed % 3600) / 60);
       const s = Math.floor(elapsed % 60);
-      const frameRate = Number(document.querySelector<HTMLElement>('.home-hero')?.dataset.monitorFrameRate || '60');
+      const frameRate = Number(document.querySelector<HTMLElement>('.home-hero')?.dataset.monitorFrameRate || '24');
       const f = Math.floor((elapsed % 1) * frameRate);
       timecode.textContent = [h, m, s, f].map((n) => String(n).padStart(2, '0')).join(':');
       requestAnimationFrame(tick);
@@ -136,4 +140,15 @@ const heroStats = profile.heroStats.length > 0
 .edit-tracks{position:relative;display:grid;gap:4px;padding:8px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),var(--line) calc(10% - 1px),var(--line) 10%)}
 .edit-track{display:flex;gap:4px;align-items:stretch;min-width:0}.edit-track b{width:26px;flex-shrink:0;align-self:center;text-align:center}.edit-track i{flex:1;background:#7652b0;color:#fff;font-style:normal;padding:6px;overflow:hidden;white-space:nowrap;border-radius:3px}.edit-track:nth-child(2) i{background:#713454}.edit-track i.edit-audio{background:#382650;color:#C9B6FF;letter-spacing:2px}.edit-playhead{position:absolute;top:0;bottom:0;left:36%;width:2px;background:var(--rec);box-shadow:0 0 8px var(--rec-glow)}.edit-playhead:before{content:'';position:absolute;left:-4px;top:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:8px solid var(--rec)}.edit-footer span:first-child{color:var(--rec)}
 @media(prefers-reduced-motion:no-preference){.edit-playhead{animation:studio-scrub 8s linear infinite}.hero-copy{animation:studio-enter .65s ease-out both}@keyframes studio-scrub{from{left:10%}to{left:98%}}@keyframes studio-enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}}
+
+.studio-name{position:relative;isolation:isolate;width:fit-content;padding-bottom:5px}
+.studio-name em{background:linear-gradient(180deg,var(--text) 0%,var(--accent-soft) 39%,var(--accent-secondary) 51%,var(--text) 54%,var(--rec) 100%);background-clip:text;-webkit-background-clip:text;color:transparent;-webkit-text-stroke:0}
+.name-orbit{position:absolute;inset:23% -3% 14%;border:1.5px solid var(--accent-secondary);border-radius:50%;transform:rotate(-13deg);z-index:-1;box-shadow:0 0 16px color-mix(in srgb,var(--accent-secondary) 40%,transparent)}
+.name-sparkle{position:absolute;right:2%;top:9%;font:400 clamp(1.7rem,4vw,3.8rem)/1 var(--font-body);color:var(--accent-soft);text-shadow:0 0 15px var(--accent-secondary);pointer-events:none}
+.retro-editor-title{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;gap:8px;font:600 10px var(--font-mono);background:linear-gradient(180deg,#ead8ff,#b69add 46%,#8963b6 52%,#6e478f);color:#281537;border-bottom:1px solid #aa8ecb;letter-spacing:.045em}
+.edit-timeline{border-radius:5px;box-shadow:inset 0 0 0 1px #ffffff12,0 12px 30px var(--deep-shadow)}
+.edit-track i{box-shadow:inset 0 1px 0 #ffffff35,inset 0 -1px 0 #00000035}
+.monitor-frame{border-radius:8px}
+@media(prefers-reduced-motion:no-preference){.name-sparkle{animation:studio-star 3s ease-in-out infinite}@keyframes studio-star{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.65;transform:scale(.8)}}}
+@media(max-width:500px){.name-orbit{inset:26% 0 12%}.name-sparkle{right:1%}}
 </style>
