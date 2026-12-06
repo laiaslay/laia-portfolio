@@ -75,40 +75,27 @@ const activeSectionId = ref('');
 const isDraggingCarousel = ref(false);
 const shouldCancelCarouselClick = ref(false);
 
+const normalized = (s?: string) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const clientGroup = (p: Project) => /codigo\s*nuevo/.test(normalized(p.client+' '+p.workSection)) ? 'Código Nuevo' : /crisalide|3cat/.test(normalized(p.client+' '+p.workSection)) ? 'Crisàlide' : 'Otros proyectos';
 const workSections = computed<WorkSection[]>(() => {
-  const projectsBySection = new Map<string, Project[]>();
-
-  props.projects.forEach((project) => {
-    const sectionId = project.workSection?.trim();
-
-    if (!sectionId) {
-      return;
-    }
-
-    projectsBySection.set(sectionId, [...(projectsBySection.get(sectionId) ?? []), project]);
+ const groups: WorkSectionConfig[] = [
+  {id:'social',title:'01 — Social',order:1,summary:'Edición y realización de contenido digital para redes sociales.'},
+  {id:'podcast',title:'02 — Podcast',order:2,summary:'Edición de podcast y adaptación a piezas verticales.'},
+  {id:'3d',title:'03 — 3D',order:3,summary:'Proyectos personales y de formación en 3D.'}
+ ];
+ return groups.map(group=>{
+  const projects = props.projects.filter(p=>{
+   const section = props.workSections.find(s=>s.id===p.workSection);
+   const tags=normalized([p.workSection,section?.title,p.category,p.title].join(' '));
+   const kind=/\b3d\b|blender|houdini/.test(tags)?'3d':/podcast|retratadas|mucho texto/.test(tags)?'podcast':'social';
+   return kind===group.id;
   });
-
-  return props.workSections
-    .map((section) => ({
-      ...section,
-      projects: projectsBySection.get(section.id) ?? [],
-      verticalProjects: [],
-      horizontalProjects: [],
-    }))
-    .filter((section) => section.projects.length > 0)
-    .sort((a, b) => a.order - b.order)
-    .map((section) => {
-      const verticalProjects = section.projects.filter((project) => project.workPlacement !== 'horizontal');
-      const horizontalProjects = section.projects.filter((project) => project.workPlacement === 'horizontal');
-
-      return {
-        ...section,
-        verticalProjects,
-        horizontalProjects,
-      };
-    });
+  const verticalProjects=projects.filter(p=>p.workPlacement!=='horizontal' && !/16\s*:\s*9/.test(p.format));
+  const horizontalProjects=projects.filter(p=>!verticalProjects.includes(p));
+  return {...group,projects,verticalProjects,horizontalProjects};
+ });
 });
-
+const socialGroups = computed(() => ['Código Nuevo','Crisàlide','Otros proyectos'].map(title=>({title,projects:activeSection.value?.verticalProjects.filter(p=>clientGroup(p)===title) || []})).filter(g=>g.projects.length));
 const activeSection = computed(() => {
   return workSections.value.find((section) => section.id === activeSectionId.value) ?? workSections.value[0];
 });
@@ -389,7 +376,105 @@ onBeforeUnmount(() => {
         <p v-if="activeSection.summary">{{ activeSection.summary }}</p>
       </div>
 
-      <div v-if="activeSection.verticalProjects.length" class="work-block">
+      <p v-if="!activeSection.projects.length" class="work-empty">Próximamente: nuevas piezas de este apartado.</p>
+      <div v-if="activeSection.horizontalProjects.length" class="work-block work-block-horizontal">
+        <p class="work-label">{{ activeSection.id === '3d' ? 'Showreel 3D' : activeSection.id === 'podcast' ? 'Vídeo horizontal' : 'Proyectos horizontales' }}</p>
+        <div class="horizontal-projects">
+          <a
+            v-for="(project, index) in activeSection.horizontalProjects"
+            :key="project.url"
+            class="project-card project-card-horizontal"
+            :href="project.url"
+            @click="cardClick"
+            @mouseenter="playPreview"
+            @mouseleave="stopPreview"
+            @focusin="playPreview"
+            @focusout="stopPreview"
+          >
+            <span class="project-media project-media-horizontal">
+              <template v-if="isDirectVideo(project.videoUrl)">
+                <video
+                  data-preview-video
+                  :src="project.videoUrl"
+                  muted
+                  playsinline
+                  preload="metadata"
+                  @loadedmetadata="preparePreview"
+                />
+              </template>
+              <img v-else-if="hasThumbnail(project)" :src="project.thumbnail" alt="" loading="lazy" />
+              <span v-else class="project-media-fallback">Sin medio</span>
+
+              <span class="project-scrim" aria-hidden="true"></span>
+
+              <span class="project-topline">
+                <span v-if="project.featured" class="project-badge">Destacado</span>
+                <span v-else class="project-kicker">{{ project.category }}</span>
+                <span class="project-number">0{{ index + 1 }} / {{ project.year }}</span>
+              </span>
+
+              <span class="project-content">
+                <span class="project-kicker">{{ project.category }} · {{ project.format }}</span>
+                <strong>{{ project.title }}</strong>
+                <span class="project-client">{{ project.client }}</span>
+                <span class="project-cta">{{ isDirectVideo(project.videoUrl) ? 'Ver pieza' : 'Abrir proyecto' }}</span>
+              </span>
+            </span>
+          </a>
+        </div>
+      </div>
+      <div v-if="activeSection.id === 'social'" class="social-groups">
+        <div v-for="group in socialGroups" :key="group.title" class="work-block">
+          <h4 class="social-client">{{ group.title }}</h4>
+          <div class="social-reels">
+          <a
+            v-for="(project, index) in group.projects"
+            :key="project.url"
+            class="project-card project-card-vertical"
+            :href="project.url"
+            draggable="false"
+            @click="cardClick"
+            @dragstart.prevent
+            @mouseenter="playPreview"
+            @mouseleave="stopPreview"
+            @focusin="playPreview"
+            @focusout="stopPreview"
+          >
+            <span class="project-media project-media-vertical">
+              <template v-if="isDirectVideo(project.videoUrl)">
+                <video
+                  data-preview-video
+                  :src="project.videoUrl"
+                  muted
+                  playsinline
+                  preload="metadata"
+                  @loadedmetadata="preparePreview"
+                />
+              </template>
+              <img v-else-if="hasThumbnail(project)" :src="project.thumbnail" alt="" loading="lazy" />
+              <span v-else class="project-media-fallback">Sin medio</span>
+
+              <span class="project-scrim" aria-hidden="true"></span>
+
+              <span class="project-topline">
+                <span v-if="project.featured" class="project-badge">Destacado</span>
+                <span v-else class="project-kicker">{{ project.category }}</span>
+                <span class="project-number">0{{ index + 1 }} / {{ project.year }}</span>
+              </span>
+
+              <span class="project-content">
+                <span class="project-kicker">{{ project.category }} · {{ project.format }}</span>
+                <strong>{{ project.title }}</strong>
+                <span class="project-client">{{ project.client }}</span>
+                <span class="project-cta">{{ isDirectVideo(project.videoUrl) ? 'Ver pieza' : 'Abrir proyecto' }}</span>
+              </span>
+            </span>
+          </a>
+
+          </div>
+        </div>
+      </div>
+      <div v-if="activeSection.id !== 'social' && activeSection.verticalProjects.length" class="work-block">
         <p class="work-label">{{ props.copy.verticalLabel }}</p>
 
         <div
@@ -449,52 +534,6 @@ onBeforeUnmount(() => {
         </div>
       </div>
 
-      <div v-if="activeSection.horizontalProjects.length" class="work-block work-block-horizontal">
-        <p class="work-label">{{ props.copy.horizontalLabel }}</p>
-        <div class="horizontal-projects">
-          <a
-            v-for="(project, index) in activeSection.horizontalProjects"
-            :key="project.url"
-            class="project-card project-card-horizontal"
-            :href="project.url"
-            @click="cardClick"
-            @mouseenter="playPreview"
-            @mouseleave="stopPreview"
-            @focusin="playPreview"
-            @focusout="stopPreview"
-          >
-            <span class="project-media project-media-horizontal">
-              <template v-if="isDirectVideo(project.videoUrl)">
-                <video
-                  data-preview-video
-                  :src="project.videoUrl"
-                  muted
-                  playsinline
-                  preload="metadata"
-                  @loadedmetadata="preparePreview"
-                />
-              </template>
-              <img v-else-if="hasThumbnail(project)" :src="project.thumbnail" alt="" loading="lazy" />
-              <span v-else class="project-media-fallback">Sin medio</span>
-
-              <span class="project-scrim" aria-hidden="true"></span>
-
-              <span class="project-topline">
-                <span v-if="project.featured" class="project-badge">Destacado</span>
-                <span v-else class="project-kicker">{{ project.category }}</span>
-                <span class="project-number">0{{ index + 1 }} / {{ project.year }}</span>
-              </span>
-
-              <span class="project-content">
-                <span class="project-kicker">{{ project.category }} · {{ project.format }}</span>
-                <strong>{{ project.title }}</strong>
-                <span class="project-client">{{ project.client }}</span>
-                <span class="project-cta">{{ isDirectVideo(project.videoUrl) ? 'Ver pieza' : 'Abrir proyecto' }}</span>
-              </span>
-            </span>
-          </a>
-        </div>
-      </div>
     </div>
     <dialog ref="player" class="retro-player" aria-labelledby="retro-player-title" @close="resetPlayer" @click.self="closePlayer">
       <div v-if="selectedProject" class="player-window">
@@ -513,4 +552,4 @@ onBeforeUnmount(() => {
 .player-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;background:linear-gradient(#ead8ff,#b69add 46%,#8963b6 52%,#6e478f);color:#281537;font:600 11px var(--font-mono)}
 .player-bar button{background:linear-gradient(#fff0fb,#c6a9e5);border:1px solid #66478a;border-radius:3px;color:#2d203c;font-size:20px;line-height:1;cursor:pointer}
 .player-inner{padding:12px}.player-inner video{width:100%;max-height:65dvh;object-fit:contain;background:#000}.player-info{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:16px 4px 4px}.player-info strong{font:700 1.6rem var(--font-display)}.player-info p{margin:4px 0;color:var(--muted);font-size:.8rem}.player-info a{color:var(--accent-secondary);text-decoration:underline;font-size:.85rem}
-</style>
+.social-groups{display:grid;gap:40px}.social-client{font:800 clamp(1.7rem,4vw,2.8rem)/1 var(--font-display);margin:0 0 8px}.social-reels{display:flex;gap:18px;overflow-x:auto;padding:8px 0 16px;scroll-snap-type:x proximity}.social-reels .project-card{scroll-snap-align:start;flex:0 0 clamp(175px,23vw,300px)}.work-empty{border:1px dashed var(--line-strong);padding:24px;color:var(--muted);border-radius:8px}</style>
