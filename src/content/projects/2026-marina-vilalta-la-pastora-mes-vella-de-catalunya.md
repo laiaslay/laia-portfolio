@@ -1,7 +1,7 @@
 ---
 published: true
 featured: false
-order: 10
+order: 0
 workPlacement: vertical
 workSection: Sí a tot
 title: Marina Vilalta - La pastora més vella de Catalunya

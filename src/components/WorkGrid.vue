@@ -76,7 +76,15 @@ const isDraggingCarousel = ref(false);
 const shouldCancelCarouselClick = ref(false);
 
 const normalized = (s?: string) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const clientGroup = (p: Project) => /codigo\s*nuevo/.test(normalized(p.client+' '+p.workSection)) ? 'Código Nuevo' : /crisalide|3cat/.test(normalized(p.client+' '+p.workSection)) ? 'Crisàlide' : 'Otros proyectos';
+const isCodigoNuevo = (project: Project) =>
+  /codigo\s*nuevo/.test(normalized([project.client, project.workSection].join(' ')));
+
+const crisalideProgramOrder = (project: Project) => {
+  const section = normalized(project.workSection);
+  if (section === 'si a tot') return 0;
+  if (section === 'catalunya radio' || section === 'la tarda') return 1;
+  return 2;
+};
 const workSections = computed<WorkSection[]>(() => {
  const groups: WorkSectionConfig[] = [
   {id:'social',title:'01 — Social',order:1,summary:'Edición y realización de contenido digital para redes sociales.'},
@@ -95,7 +103,18 @@ const workSections = computed<WorkSection[]>(() => {
   return {...group,projects,verticalProjects,horizontalProjects};
  });
 });
-const socialGroups = computed(() => ['Código Nuevo','Crisàlide','Otros proyectos'].map(title=>({title,projects:activeSection.value?.verticalProjects.filter(p=>clientGroup(p)===title) || []})).filter(g=>g.projects.length));
+const socialGroups = computed(() => {
+  const projects = activeSection.value?.verticalProjects ?? [];
+  const codigoNuevo = projects.filter(isCodigoNuevo);
+  const crisalide = projects
+    .filter((project) => !isCodigoNuevo(project))
+    .sort((a, b) => crisalideProgramOrder(a) - crisalideProgramOrder(b));
+
+  return [
+    { title: 'Código Nuevo', projects: codigoNuevo },
+    { title: 'Crisàlide', projects: crisalide },
+  ].filter((group) => group.projects.length);
+});
 const activeSection = computed(() => {
   return workSections.value.find((section) => section.id === activeSectionId.value) ?? workSections.value[0];
 });
