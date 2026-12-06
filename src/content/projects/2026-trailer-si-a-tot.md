@@ -1,5 +1,5 @@
 ---
-published: false
+published: true
 featured: false
 order: 2
 workPlacement: vertical

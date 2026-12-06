@@ -82,8 +82,9 @@ const isCodigoNuevo = (project: Project) =>
 const crisalideProgramOrder = (project: Project) => {
   const section = normalized(project.workSection);
   if (section === 'si a tot') return 0;
-  if (section === 'catalunya radio' || section === 'la tarda') return 1;
-  return 2;
+  if (section === 'loft') return 1;
+  if (section === 'catalunya radio' || section === 'la tarda') return 2;
+  return 3;
 };
 const workSections = computed<WorkSection[]>(() => {
  const groups: WorkSectionConfig[] = [
