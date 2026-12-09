@@ -1,10 +1,10 @@
 ---
 name: Laia Serrano
-role: Editora de vídeo freelance
+role: Editora de vídeo
 location: Barcelona
 email: laia.serrano25@gmail.com
 linkedinUrl: https://www.linkedin.com/in/laia-serrano-valdivia/
-tagline: Transformo ideas y material audiovisual en contenido con ritmo, personalidad e intención.
+tagline: Transformo ideas y material audiovisual en vídeos que vería aunque no los hubiera editado yo.
 shortBio: >-
   Llevo más de tres años editando contenido para redes sociales y, con el
   tiempo, mi trabajo ha ido más allá de la edición: también desarrollo ideas,
