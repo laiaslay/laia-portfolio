@@ -115,9 +115,9 @@ const crisalideProgramOrder = (project: Project) => {
 };
 const workSections = computed<WorkSection[]>(() => {
  const groups: WorkSectionConfig[] = [
-  {id:'social',title:'01 — Social',order:1,summary:en ? 'Video production and editing for social media.' : 'Edición y realización de contenido digital para redes sociales.'},
-  {id:'podcast',title:'02 — Podcast',order:2,summary:en ? 'Podcast editing and vertical cutdowns.' : 'Edición de podcast y adaptación a piezas verticales.'},
-  {id:'3d',title:'03 — 3D',order:3,summary:en ? 'Personal projects and coursework in 3D.' : 'Proyectos personales y de formación en 3D.'}
+  {id:'social',title:'Social',order:1,summary:en ? 'Video production and editing for social media.' : 'Edición y realización de contenido digital para redes sociales.'},
+  {id:'podcast',title:'Podcast',order:2,summary:en ? 'Podcast editing and vertical cutdowns.' : 'Edición de podcast y adaptación a piezas verticales.'},
+  {id:'3d',title:'3D',order:3,summary:en ? 'Personal projects and coursework in 3D.' : 'Proyectos personales y de formación en 3D.'}
  ];
  return groups.map(group=>{
   const projects = props.projects.filter(p=>{
@@ -402,7 +402,7 @@ onBeforeUnmount(() => {
     <section v-if="featuredProjects.length" class="featured-work" aria-labelledby="featured-work-heading">
       <h3 id="featured-work-heading">{{ en ? 'Featured work' : 'Destacados' }}</h3>
       <div class="featured-work-grid">
-        <a v-for="item in featuredProjects" :key="item.slug" class="featured-work-card" :href="item.project.url" @click="cardClick">
+        <a v-for="item in featuredProjects" :key="item.slug" class="featured-work-card" :class="{ 'featured-work-card-horizontal': item.project.format === '16:9' }" :href="item.project.url" @click="cardClick">
           <div class="featured-work-image">
             <img v-if="item.preview" :src="item.preview" alt="" loading="lazy" decoding="async" />
             <span class="featured-work-play" aria-hidden="true">▶</span>
@@ -612,15 +612,19 @@ onBeforeUnmount(() => {
 <style scoped>
 .featured-work{margin-bottom:28px}
 .featured-work h3{margin:0 0 12px;font:700 .85rem var(--font-mono);text-transform:uppercase;letter-spacing:.1em}
-.featured-work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.featured-work-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.7fr);align-items:start;gap:16px}
 .featured-work-card{display:block;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);text-decoration:none}
 .featured-work-card:is(:hover,:focus-visible){border-color:var(--accent-secondary)}
-.featured-work-image{position:relative;aspect-ratio:16/10;background:var(--bg-soft)}
+.featured-work-image{position:relative;aspect-ratio:9/16;background:var(--bg-soft)}
+.featured-work-card-horizontal .featured-work-image{aspect-ratio:16/9}
 .featured-work-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%}
 .featured-work-play{position:absolute;inset:auto 10px 10px auto;display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:#1a1025;color:white}
 .featured-work-copy{display:grid;gap:4px;padding:12px}
 .featured-work-copy span{color:var(--muted);font-size:.85rem}
-@media(max-width:650px){.featured-work-grid{grid-template-columns:1fr}}
+@media(max-width:650px){
+  .featured-work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .featured-work-card-horizontal{grid-column:1 / -1}
+}
 
 .retro-player{padding:0;border:1px solid #c9b6ff;border-radius:8px;width:min(760px,94vw);max-height:92dvh;background:var(--surface);color:var(--text);box-shadow:0 24px 100px #0009;overflow:auto}
 .retro-player::backdrop{background:#100b18d9;backdrop-filter:blur(8px)}
