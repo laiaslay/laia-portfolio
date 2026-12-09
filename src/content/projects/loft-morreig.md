@@ -4,7 +4,7 @@ featured: false
 order: 1
 workPlacement: vertical
 workSection: Loft
-title: "Prohibit el morreig"
+title: "MORREIG"
 client: 3Cat
 year: 2026
 role: Editora
