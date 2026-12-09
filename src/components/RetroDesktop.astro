@@ -1,21 +1,22 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-interface Props { profile: CollectionEntry<'profile'>['data'] }
-const {profile} = Astro.props;
+interface Props { locale?: "es" | "en"; profile: CollectionEntry<'profile'>['data'] }
+const {profile, locale} = Astro.props;
+const en = locale === "en";
 const folders = [
- {id:'bio', name:'Sobre mí', icon:'person'},
- {id:'experience', name:'Experiencia', icon:'folder'},
+ {id:'bio', name:en ? 'About me' : 'Sobre mí', icon:'person'},
+ {id:'experience', name:en ? 'Experience' : 'Experiencia', icon:'folder'},
  {id:'tools', name:'Software', icon:'folder'},
- {id:'contact', name:'Contacto', icon:'mail'}
+ {id:'contact', name:en ? 'Contact' : 'Contacto', icon:'mail'}
 ];
 ---
 <section class="retro-profile" id="profile" aria-labelledby="desktop-title">
- <p class="eyebrow">Perfil / personal files</p>
+ <p class="eyebrow">{en ? 'Profile / personal files' : 'Perfil / personal files'}</p>
  <h2 id="desktop-title">Welcome to <em>my desktop.</em></h2>
- <div class="retro-desktop" data-desktop>
+ <div class="retro-desktop" data-desktop data-locale={locale}>
   <div class="desktop-titlebar"><span>✦ LAIA STUDIO OS</span><span> PERSONAL EDITION · 2026</span></div>
   <div class="desktop-space">
-   <div class="desktop-icons" aria-label="Archivos personales">
+   <div class="desktop-icons" aria-label={en ? 'Personal files' : 'Archivos personales'}>
     {folders.map(f=><button type="button" class="desktop-icon" data-folder={f.id} aria-controls={'desktop-'+f.id} aria-expanded={f.id==='bio'}>
       <svg viewBox="0 0 48 48" aria-hidden="true">
         {f.icon==='folder'?<g stroke="#46336a" stroke-width="2"><path fill="#d2b6ff" d="M4 13H18L22 18H44V40H4Z"/><path fill="#f3c9f3" d="M4 22H44L40 40H4Z"/></g>:f.icon==='mail'?<g stroke="#46336a" stroke-width="2"><rect x="4" y="12" width="40" height="28" rx="2" fill="#ffd0e8"/><path d="M4 13L24 29L44 13" fill="none"/></g>:<g stroke="#46336a" stroke-width="2"><rect x="5" y="4" width="38" height="40" rx="2" fill="#e9ddff"/><circle cx="24" cy="17" r="7" fill="#fba8d5"/><path d="M11 37V32Q24 20 37 32V37Z" fill="#a78bfa"/></g>}
@@ -23,17 +24,17 @@ const folders = [
     </button>)}
    </div>
    <div class="desktop-window" data-window>
-    <div class="desktop-titlebar window-title"><span data-window-title>Sobre mí.txt</span><button type="button" data-window-close aria-label="Cerrar ventana">×</button></div>
+    <div class="desktop-titlebar window-title"><span data-window-title>{en ? 'About me.txt' : 'Sobre mí.txt'}</span><button type="button" data-window-close aria-label={en ? 'Close window' : 'Cerrar ventana'}>×</button></div>
     <div class="desktop-body">
-      <article id="desktop-bio" data-panel="bio"><p class="desktop-file">PROFILE.TXT · READ ME</p><h3>Hola, soy Laia.</h3><div set:html={profile.aboutBio}></div><p>{profile.shortBio}</p></article>
-      <article id="desktop-experience" data-panel="experience" hidden><p class="desktop-file">EXPERIENCE / FILES</p><h3>Mi trayectoria</h3>{profile.timelineItems.map(item=><div class="desktop-entry"><small>{item.date}</small><strong>{item.title}</strong><p>{item.text}</p></div>)}</article>
-      <article id="desktop-tools" data-panel="tools" hidden><p class="desktop-file">APPLICATIONS / INSTALLED</p><h3>Mis herramientas</h3><ul>{profile.tools.map(t=><li>{t}</li>)}<li>Codex · experimentación creativa</li></ul></article>
-      <article id="desktop-contact" data-panel="contact" hidden><p class="desktop-file">INBOX / NEW MESSAGE</p><h3>Hablemos.</h3><p>{profile.availability}</p><a class="desktop-link" href={'mailto:'+profile.email}>Enviar email ↗</a>{profile.linkedinUrl&&<a class="desktop-link" href={profile.linkedinUrl}>LinkedIn ↗</a>}</article>
+      <article id="desktop-bio" data-panel="bio"><p class="desktop-file">PROFILE.TXT · READ ME</p><h3>{en ? 'Hi, I’m Laia.' : 'Hola, soy Laia.'}</h3><div set:html={profile.aboutBio}></div><p>{profile.shortBio}</p></article>
+      <article id="desktop-experience" data-panel="experience" hidden><p class="desktop-file">EXPERIENCE / FILES</p><h3>{en ? 'My experience' : 'Mi trayectoria'}</h3>{profile.timelineItems.map(item=><div class="desktop-entry"><small>{item.date}</small><strong>{item.title}</strong><p>{item.text}</p></div>)}</article>
+      <article id="desktop-tools" data-panel="tools" hidden><p class="desktop-file">APPLICATIONS / INSTALLED</p><h3>{en ? 'My tools' : 'Mis herramientas'}</h3><ul>{profile.tools.map(t=><li>{t}</li>)}<li>{en ? 'Codex · creative experiments' : 'Codex · experimentación creativa'}</li></ul></article>
+      <article id="desktop-contact" data-panel="contact" hidden><p class="desktop-file">INBOX / NEW MESSAGE</p><h3>{en ? 'Let’s talk.' : 'Hablemos.'}</h3><p>{profile.availability}</p><a class="desktop-link" href={'mailto:'+profile.email}>{en ? 'Email me ↗' : 'Enviar email ↗'}</a>{profile.linkedinUrl&&<a class="desktop-link" href={profile.linkedinUrl}>LinkedIn ↗</a>}</article>
     </div>
     <div class="desktop-status">Ready <span>✦ 4 personal files</span></div>
    </div>
   </div>
-  <div class="desktop-taskbar"><button type="button" data-folder="bio">✦ Inicio</button><span>Laia Studio / Personal files</span><span class="desktop-clock">2026</span></div>
+  <div class="desktop-taskbar"><button type="button" data-folder="bio">{en ? '✦ Start' : '✦ Inicio'}</button><span>Laia Studio / Personal files</span><span class="desktop-clock">2026</span></div>
  </div>
 </section>
 <script>
@@ -42,7 +43,7 @@ document.querySelectorAll<HTMLElement>('[data-desktop]').forEach(root=>{
  const title=root.querySelector<HTMLElement>('[data-window-title]');
  const buttons=root.querySelectorAll<HTMLButtonElement>('[data-folder]');
  const panels=root.querySelectorAll<HTMLElement>('[data-panel]');
- const names:Record<string,string>={bio:'Sobre mí.txt',experience:'Experiencia',tools:'Software',contact:'Nuevo mensaje'};
+ const names:Record<string,string>=root.dataset.locale === 'en' ? {bio:'About me.txt',experience:'Experience',tools:'Software',contact:'New message'} : {bio:'Sobre mí.txt',experience:'Experiencia',tools:'Software',contact:'Nuevo mensaje'};
  buttons.forEach(button=>button.addEventListener('click',()=>{
   const id=button.dataset.folder||'bio'; if(!win||!title)return;
   win.hidden=false;title.textContent=names[id];

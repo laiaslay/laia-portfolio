@@ -1,0 +1,206 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Hero from '../components/Hero.astro';
+import StudioExtras from '../components/StudioExtras.astro';
+import RetroDesktop from '../components/RetroDesktop.astro';
+import { localizeProfile, localizeProject, type Locale } from '../translations';
+import WorkGrid from '../components/WorkGrid.vue';
+
+const { locale } = Astro.props as { locale: Locale };
+const en = locale === 'en';
+const prefix = en ? '/en' : '';
+const profile = await getEntry('profile', 'main');
+
+if (!profile) {
+  throw new Error('Missing profile content: src/content/profile/main.md');
+}
+
+const profileData = localizeProfile(profile.data, locale);
+
+const projects = (await getCollection('projects'))
+  .filter((project) => project.data.published)
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((project) => ({ ...project, data: localizeProject(project, locale) }));
+
+const workSections = (await getCollection('workSections'))
+  .filter((section) => section.data.published)
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((section) => section.data);
+
+interface HeroMedia {
+  kind: 'video' | 'image' | 'empty';
+  src?: string;
+  href?: string;
+  title?: string;
+  subtitle?: string;
+}
+
+function isDirectVideo(url?: string) {
+  if (!url || /(?:youtube\.com|youtu\.be|vimeo\.com)/i.test(url)) {
+    return false;
+  }
+
+  // Cloudinary sirve el video con transformaciones por delante y no siempre
+  // deja la extension al final, asi que se reconoce por la ruta /video/upload/.
+  if (/res\.cloudinary\.com\/[^/]+\/video\/upload\//i.test(url)) {
+    return true;
+  }
+
+  return /\.(mp4|webm|mov|m4v)(?:[?#].*)?$/i.test(url) || url.startsWith('/uploads/');
+}
+
+// El video grande de la portada se elige desde Perfil: o un proyecto del
+// portfolio, o un archivo propio subido solo para ese hueco.
+function resolveHeroMedia(): HeroMedia {
+  if (profileData.heroMediaMode === 'custom') {
+    const caption = {
+      href: profileData.heroCustomLink?.trim() || undefined,
+      title: profileData.heroCustomTitle?.trim() || undefined,
+      subtitle: profileData.heroCustomSubtitle?.trim() || undefined,
+    };
+    const video = profileData.heroVideoUrl?.trim();
+    const poster = profileData.heroPoster?.trim();
+
+    if (isDirectVideo(video)) {
+      return { kind: 'video', src: video, ...caption };
+    }
+
+    if (poster) {
+      return { kind: 'image', src: poster, ...caption };
+    }
+
+    return { kind: 'empty', ...caption };
+  }
+
+  // Si el proyecto elegido se despublica o se borra, cae al primero por orden
+  // en lugar de dejar la portada en negro.
+  const chosen = profileData.heroProject?.trim();
+  const project = projects.find((entry) => entry.slug === chosen) ?? projects[0];
+
+  if (!project) {
+    return { kind: 'empty' };
+  }
+
+  const caption = {
+    href: `${prefix}/work/${project.slug}/`,
+    title: project.data.title,
+    subtitle: `${project.data.client} · ${project.data.format}`,
+  };
+
+  if (isDirectVideo(project.data.videoUrl)) {
+    return { kind: 'video', src: project.data.videoUrl, ...caption };
+  }
+
+  if (project.data.thumbnail) {
+    return { kind: 'image', src: project.data.thumbnail, ...caption };
+  }
+
+  return { kind: 'empty', ...caption };
+}
+
+const heroMedia = resolveHeroMedia();
+
+const workItems = projects.map((project) => ({
+  ...project.data,
+  url: `${prefix}/work/${project.slug}/`,
+}));
+
+const marqueeItems = profileData.marqueeItems.length > 0 ? profileData.marqueeItems : profileData.tools;
+
+const marqueeLoopItems = Array.from({ length: 4 }, () => marqueeItems).flat();
+---
+
+<BaseLayout locale={locale}
+  title={`${profileData.name} | ${profileData.role}`}
+  description={profileData.shortBio}
+>
+  <SiteHeader locale={locale}
+    name={profileData.name}
+    role={profileData.role}
+    navWorkLabel={profileData.navWorkLabel}
+    navProfileLabel={profileData.navProfileLabel}
+    navContactLabel={profileData.navContactLabel}
+    headerStatusLabel={profileData.headerStatusLabel}
+  />
+  <main>
+    <section class="home-hero" data-monitor-frame-rate={profileData.monitorFrameRate}>
+      <Hero locale={locale} media={heroMedia} profile={profileData} />
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            {marqueeLoopItems.map((item) => <span>{item}</span>)}
+          </div>
+          <div class="marquee-group">
+            {marqueeLoopItems.map((item) => <span>{item}</span>)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <WorkGrid
+      locale={locale}
+      projects={workItems}
+      workSections={workSections}
+      copy={{
+        eyebrow: profileData.workEyebrow,
+        title: profileData.workTitle,
+        blockLabel: profileData.workBlockLabel,
+        verticalLabel: profileData.workVerticalLabel,
+        horizontalLabel: profileData.workHorizontalLabel,
+      }}
+      client:load
+    />
+
+    <StudioExtras locale={locale} />
+
+    <RetroDesktop locale={locale} profile={profileData} />
+
+    <section class="about-section" aria-label={en ? "Professional profile" : "Perfil profesional"}>
+      <p class="eyebrow">{profileData.aboutEyebrow}</p>
+      <p class="about-bio" set:html={profileData.aboutBio}></p>
+      <div class="about-grid">
+        {profileData.aboutCards.map((card) => (
+          <article>
+            <span>{card.number}</span>
+            <h3>{card.title}</h3>
+            <p>{card.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="timeline-section" aria-labelledby="timeline-heading">
+      <div class="section-heading">
+        <p class="eyebrow">{profileData.timelineEyebrow}</p>
+        <h2 id="timeline-heading">{profileData.timelineTitle}</h2>
+      </div>
+      <div class="timeline-list">
+        {profileData.timelineItems.map((item) => (
+          <article>
+            <span>{item.date}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="contact-section" aria-labelledby="contact-heading">
+      <span id="contact" class="scroll-anchor" aria-hidden="true"></span>
+      <p class="eyebrow">{profileData.contactEyebrow}</p>
+      <h2 id="contact-heading">{profileData.availability}</h2>
+      <a class="contact-mail" href={`mailto:${profileData.email}`}>{profileData.email}</a>
+      <div class="contact-links">
+        {profileData.linkedinUrl && <a href={profileData.linkedinUrl}>{profileData.linkedinLabel}</a>}
+        <a href={`mailto:${profileData.email}`}>{profileData.emailCtaLabel}</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <span>© 2026 {profileData.name}</span>
+    <span>{profileData.location} · {profileData.footerNote}</span>
+  </footer>
+</BaseLayout>

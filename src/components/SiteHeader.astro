@@ -1,5 +1,7 @@
 ---
 interface Props {
+  locale?: "es" | "en";
+  projectSlug?: string;
   name?: string;
   role?: string;
   navWorkLabel?: string;
@@ -9,6 +11,8 @@ interface Props {
 }
 
 const {
+  locale = "es",
+  projectSlug,
   name = 'Laia Serrano Valdivia',
   role = 'Video editor',
   navWorkLabel = 'Trabajos',
@@ -16,10 +20,13 @@ const {
   navContactLabel = 'Contacto',
   headerStatusLabel = 'REC · Disponible',
 } = Astro.props;
+const en = locale === "en";
+const home = en ? "/en/" : "/";
+const languageTarget = projectSlug ? `${en ? "/" : "/en/"}work/${projectSlug}/` : en ? "/" : "/en/";
 ---
 
-<header class="site-header" aria-label="Navegacion principal">
-  <a class="brand" href="/" aria-label="Inicio">
+<header class="site-header" aria-label={en ? "Main navigation" : "Navegación principal"}>
+  <a class="brand" href={home} aria-label={en ? "Home" : "Inicio"}>
     {name}
     <small>{role}</small>
   </a>
@@ -29,10 +36,11 @@ const {
   </span>
   <div class="header-actions">
     <nav class="nav-links">
-      <a href="/#work">{navWorkLabel}</a>
-      <a href="/#profile">{navProfileLabel}</a>
-      <a href="/#contact">{navContactLabel}</a>
+      <a href={`${home}#work`}>{navWorkLabel}</a>
+      <a href={`${home}#profile`}>{navProfileLabel}</a>
+      <a href={`${home}#contact`}>{navContactLabel}</a>
     </nav>
+    <a class="language-switch" href={languageTarget} hreflang={en ? "es" : "en"} lang={en ? "es" : "en"} aria-label={en ? "Ver en español" : "View in English"}><span aria-hidden="true">{en ? "EN / ES" : "ES / EN"}</span></a>
     <button class="theme-toggle" type="button" data-theme-toggle aria-label="Cambiar a tema claro">
       <span class="theme-toggle-icon" aria-hidden="true">
         <svg class="theme-toggle-sun" viewBox="0 0 24 24" focusable="false">
@@ -68,7 +76,9 @@ const {
 
     const nextTheme = theme === 'dark' ? 'claro' : 'oscuro';
     themeButtons.forEach((button) => {
-      button.setAttribute('aria-label', `Cambiar a tema ${nextTheme}`);
+      button.setAttribute('aria-label', document.documentElement.lang === 'en'
+        ? `Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`
+        : `Cambiar a tema ${nextTheme}`);
     });
   };
 
@@ -81,3 +91,7 @@ const {
     });
   });
 </script>
+<style>
+.language-switch{flex:none;white-space:nowrap;font:700 11px var(--font-mono);padding:6px;border:1px solid var(--line);border-radius:4px}
+.language-switch:hover{border-color:var(--accent-secondary)}
+</style>

@@ -2,18 +2,20 @@
 import '../styles/global.css';
 
 interface Props {
+  locale?: "es" | "en";
   title?: string;
   description?: string;
 }
 
 const {
+  locale = "es",
   title = 'Laia Serrano Valdivia | Video editor',
   description = 'Portfolio de Laia Serrano Valdivia, creadora y editora de video para redes sociales.',
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

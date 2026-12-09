@@ -1,0 +1,238 @@
+---
+import { getEntry, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+
+import { localizeProfile, localizeProject, type Locale } from '../translations';
+
+const { project, locale } = Astro.props as { project: CollectionEntry<'projects'>; locale: Locale };
+const en = locale === 'en';
+const data = localizeProject(project, locale);
+const { Content } = await project.render();
+const profile = await getEntry('profile', 'main');
+
+if (!profile) {
+  throw new Error('Missing profile content: src/content/profile/main.md');
+}
+
+const profileData = localizeProfile(profile.data, locale);
+
+const mediaItems = [
+  ...(data.videoUrl ? [{ title: data.title, videoUrl: data.videoUrl }] : []),
+  ...data.videoGallery.map((item) => en ? { ...item, title: item.title?.replace(/^Corte social/, "Social clip") } : item),
+];
+const primaryMedia = mediaItems[0];
+const secondaryMedia = mediaItems.slice(1);
+
+function getEmbedUrl(url?: string) {
+  if (!url) {
+    return undefined;
+  }
+
+  if (url.includes('player.vimeo.com') || url.includes('youtube.com/embed')) {
+    return withAutoplay(url);
+  }
+
+  const youtubeMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([^&?/]+)/);
+  if (youtubeMatch) {
+    return withAutoplay(`https://www.youtube.com/embed/${youtubeMatch[1]}`);
+  }
+
+  const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
+  if (vimeoMatch) {
+    return withAutoplay(`https://player.vimeo.com/video/${vimeoMatch[1]}`);
+  }
+
+  return undefined;
+}
+
+function withAutoplay(url: string) {
+  return `${url}${url.includes('?') ? '&' : '?'}autoplay=1&muted=1`;
+}
+
+const embedUrl = getEmbedUrl(primaryMedia?.videoUrl);
+---
+
+<BaseLayout locale={locale} title={`${data.title} | ${profileData.name}`} description={data.summary}>
+  <SiteHeader locale={locale} projectSlug={project.slug}
+    name={profileData.name}
+    role={profileData.role}
+    navWorkLabel={profileData.navWorkLabel}
+    navProfileLabel={profileData.navProfileLabel}
+    navContactLabel={profileData.navContactLabel}
+    headerStatusLabel={profileData.headerStatusLabel}
+  />
+  <main class="project-page">
+    <a class="back-link" href={en ? "/en/#work" : "/#work"}>{profileData.projectBackLabel}</a>
+
+    <section class="project-hero">
+      <div class="project-title">
+        <p class="eyebrow">{data.category} / {data.year}</p>
+        <h1>{data.title}</h1>
+        <p>{data.summary}</p>
+      </div>
+      <dl class="project-details">
+        <div>
+          <dt>{profileData.projectClientLabel}</dt>
+          <dd>{data.client}</dd>
+        </div>
+        <div>
+          <dt>{profileData.projectRoleLabel}</dt>
+          <dd>{data.role}</dd>
+        </div>
+        <div>
+          <dt>{profileData.projectFormatLabel}</dt>
+          <dd>{data.format}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="project-viewer" aria-label="Project media">
+      {
+        primaryMedia?.videoUrl ? (
+          embedUrl ? (
+            <iframe
+              src={embedUrl}
+              title={primaryMedia.title || data.title}
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen
+            />
+          ) : (
+            <video controls playsinline autoplay preload="metadata" src={primaryMedia.videoUrl} />
+          )
+        ) : data.thumbnail ? (
+          <img src={data.thumbnail} alt="" />
+        ) : (
+          <div class="project-viewer-fallback">{profileData.projectNoMediaLabel}</div>
+        )
+      }
+    </section>
+
+    {
+      secondaryMedia.length > 0 && (
+        <section class="project-gallery" aria-labelledby="project-gallery-heading">
+          <div class="section-heading">
+            <p class="eyebrow">{profileData.projectGalleryEyebrow}</p>
+            <h2 id="project-gallery-heading">{profileData.projectGalleryTitle}</h2>
+          </div>
+          <div class="project-gallery-grid">
+            {secondaryMedia.map((media, index) => {
+              const itemEmbedUrl = getEmbedUrl(media.videoUrl);
+              const title = media.title || `${data.title} ${index + 2}`;
+
+              return (
+                <article class="project-gallery-item">
+                  <div class="project-gallery-media">
+                    {itemEmbedUrl ? (
+                      <iframe
+                        src={itemEmbedUrl}
+                        title={title}
+                        allow="autoplay; fullscreen; picture-in-picture"
+                        allowfullscreen
+                      />
+                    ) : (
+                      <video
+                        controls
+                        playsinline
+                        preload="metadata"
+                        src={media.videoUrl}
+                        data-video-thumbnail-frame
+                      />
+                    )}
+                  </div>
+                  <h3>{title}</h3>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="project-body">
+      {!en && <article><Content /></article>}
+      <aside>
+        {
+          data.services.length > 0 && (
+            <div>
+              <h2>{profileData.projectServicesLabel}</h2>
+              <ul>
+                {data.services.map((service) => <li>{service}</li>)}
+              </ul>
+            </div>
+          )
+        }
+        {
+          data.credits.length > 0 && (
+            <div>
+              <h2>{profileData.projectCreditsLabel}</h2>
+              <ul>
+                {data.credits.map((credit) => <li>{credit}</li>)}
+              </ul>
+            </div>
+          )
+        }
+      </aside>
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  // Browsers block unmuted autoplay on fresh navigations; try with sound
+  // first and fall back to muted playback. First click anywhere restores audio.
+  const video = document.querySelector<HTMLVideoElement>('.project-viewer video');
+
+  if (video) {
+    video.play().catch(() => {
+      video.muted = true;
+      video.play().catch(() => {});
+
+      const unmute = () => {
+        video.muted = false;
+      };
+      document.addEventListener('pointerdown', unmute, { once: true });
+    });
+  }
+
+  const thumbnailVideos = document.querySelectorAll<HTMLVideoElement>('video[data-video-thumbnail-frame]');
+
+  thumbnailVideos.forEach((thumbnailVideo) => {
+    const setPosterFromCurrentFrame = () => {
+      const width = thumbnailVideo.videoWidth;
+      const height = thumbnailVideo.videoHeight;
+
+      if (!width || !height) {
+        return;
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width;
+      canvas.height = height;
+      canvas.getContext('2d')?.drawImage(thumbnailVideo, 0, 0, width, height);
+
+      try {
+        thumbnailVideo.poster = canvas.toDataURL('image/jpeg', 0.76);
+      } catch {
+        // If the video is remote and blocks canvas access, keeping the seeked
+        // frame is still better than falling back to the project mock image.
+      }
+    };
+
+    const captureFrame = () => {
+      if (thumbnailVideo.dataset.thumbnailReady === 'true') {
+        return;
+      }
+
+      if (!Number.isFinite(thumbnailVideo.duration) || thumbnailVideo.duration <= 0) {
+        return;
+      }
+
+      const targetFrame = Math.min(Math.max(thumbnailVideo.duration * 0.12, 0.35), 2);
+      thumbnailVideo.dataset.thumbnailReady = 'true';
+      thumbnailVideo.addEventListener('seeked', setPosterFromCurrentFrame, { once: true });
+      thumbnailVideo.currentTime = targetFrame;
+    };
+
+    thumbnailVideo.addEventListener('loadedmetadata', captureFrame, { once: true });
+  });
+</script>

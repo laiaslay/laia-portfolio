@@ -47,11 +47,13 @@ type WorkCopy = {
 };
 
 const props = defineProps<{
+  locale?: 'es' | 'en';
   projects: Project[];
   workSections: WorkSectionConfig[];
   copy: WorkCopy;
 }>();
 
+const en = props.locale === "en";
 const carousel = ref<HTMLElement | null>(null);
 const player = ref<HTMLDialogElement | null>(null);
 const selectedProject = ref<Project | null>(null);
@@ -88,9 +90,9 @@ const crisalideProgramOrder = (project: Project) => {
 };
 const workSections = computed<WorkSection[]>(() => {
  const groups: WorkSectionConfig[] = [
-  {id:'social',title:'01 — Social',order:1,summary:'Edición y realización de contenido digital para redes sociales.'},
-  {id:'podcast',title:'02 — Podcast',order:2,summary:'Edición de podcast y adaptación a piezas verticales.'},
-  {id:'3d',title:'03 — 3D',order:3,summary:'Proyectos personales y de formación en 3D.'}
+  {id:'social',title:'01 — Social',order:1,summary:en ? 'Video production and editing for social media.' : 'Edición y realización de contenido digital para redes sociales.'},
+  {id:'podcast',title:'02 — Podcast',order:2,summary:en ? 'Podcast editing and vertical cutdowns.' : 'Edición de podcast y adaptación a piezas verticales.'},
+  {id:'3d',title:'03 — 3D',order:3,summary:en ? 'Personal projects and coursework in 3D.' : 'Proyectos personales y de formación en 3D.'}
  ];
  return groups.map(group=>{
   const projects = props.projects.filter(p=>{
@@ -372,7 +374,7 @@ onBeforeUnmount(() => {
       <h2 id="work-heading">{{ props.copy.title }}</h2>
     </div>
 
-    <div v-if="workSections.length > 1" class="work-section-tabs" aria-label="Bloques de trabajo">
+    <div v-if="workSections.length > 1" class="work-section-tabs" :aria-label="en ? 'Work categories' : 'Bloques de trabajo'">
       <button
         v-for="section in workSections"
         :key="section.id"
@@ -383,7 +385,7 @@ onBeforeUnmount(() => {
         @click="selectSection(section.id)"
       >
         <span>{{ section.title }}</span>
-        <small>{{ section.projects.length }} {{ section.projects.length === 1 ? 'pieza' : 'piezas' }}</small>
+        <small>{{ section.projects.length }} {{ section.projects.length === 1 ? (en ? 'piece' : 'pieza') : (en ? 'pieces' : 'piezas') }}</small>
       </button>
     </div>
 
@@ -396,9 +398,9 @@ onBeforeUnmount(() => {
         <p v-if="activeSection.summary">{{ activeSection.summary }}</p>
       </div>
 
-      <p v-if="!activeSection.projects.length" class="work-empty">Próximamente: nuevas piezas de este apartado.</p>
+      <p v-if="!activeSection.projects.length" class="work-empty">{{ en ? 'New work coming soon.' : 'Próximamente: nuevas piezas de este apartado.' }}</p>
       <div v-if="activeSection.horizontalProjects.length" class="work-block work-block-horizontal">
-        <p class="work-label">{{ activeSection.id === '3d' ? 'Showreel 3D' : activeSection.id === 'podcast' ? 'Vídeo horizontal' : 'Proyectos horizontales' }}</p>
+        <p class="work-label">{{ activeSection.id === '3d' ? (en ? '3D Showreel' : 'Showreel 3D') : activeSection.id === 'podcast' ? (en ? 'Horizontal video' : 'Vídeo horizontal') : (en ? 'Horizontal projects' : 'Proyectos horizontales') }}</p>
         <div class="horizontal-projects">
           <a
             v-for="(project, index) in activeSection.horizontalProjects"
@@ -423,12 +425,12 @@ onBeforeUnmount(() => {
                 />
               </template>
               <img v-else-if="hasThumbnail(project)" :src="project.thumbnail" alt="" loading="lazy" />
-              <span v-else class="project-media-fallback">Sin medio</span>
+              <span v-else class="project-media-fallback">{{ en ? 'No media' : 'Sin medio' }}</span>
 
               <span class="project-scrim" aria-hidden="true"></span>
 
               <span class="project-topline">
-                <span v-if="project.featured" class="project-badge">Destacado</span>
+                <span v-if="project.featured" class="project-badge">{{ en ? 'Featured' : 'Destacado' }}</span>
                 <span v-else class="project-kicker">{{ project.category }}</span>
                 <span class="project-number">0{{ index + 1 }} / {{ project.year }}</span>
               </span>
@@ -437,7 +439,7 @@ onBeforeUnmount(() => {
                 <span class="project-kicker">{{ project.category }} · {{ project.format }}</span>
                 <strong>{{ project.title }}</strong>
                 <span class="project-client">{{ project.client }}</span>
-                <span class="project-cta">{{ isDirectVideo(project.videoUrl) ? 'Ver pieza' : 'Abrir proyecto' }}</span>
+                <span class="project-cta">{{ isDirectVideo(project.videoUrl) ? (en ? 'Watch' : 'Ver pieza') : (en ? 'Open project' : 'Abrir proyecto') }}</span>
               </span>
             </span>
           </a>
@@ -472,12 +474,12 @@ onBeforeUnmount(() => {
                 />
               </template>
               <img v-else-if="hasThumbnail(project)" :src="project.thumbnail" alt="" loading="lazy" />
-              <span v-else class="project-media-fallback">Sin medio</span>
+              <span v-else class="project-media-fallback">{{ en ? 'No media' : 'Sin medio' }}</span>
 
               <span class="project-scrim" aria-hidden="true"></span>
 
               <span class="project-topline">
-                <span v-if="project.featured" class="project-badge">Destacado</span>
+                <span v-if="project.featured" class="project-badge">{{ en ? 'Featured' : 'Destacado' }}</span>
                 <span v-else class="project-kicker">{{ project.category }}</span>
                 <span class="project-number">0{{ index + 1 }} / {{ project.year }}</span>
               </span>
@@ -486,7 +488,7 @@ onBeforeUnmount(() => {
                 <span class="project-kicker">{{ project.category }} · {{ project.format }}</span>
                 <strong>{{ project.title }}</strong>
                 <span class="project-client">{{ project.client }}</span>
-                <span class="project-cta">{{ isDirectVideo(project.videoUrl) ? 'Ver pieza' : 'Abrir proyecto' }}</span>
+                <span class="project-cta">{{ isDirectVideo(project.videoUrl) ? (en ? 'Watch' : 'Ver pieza') : (en ? 'Open project' : 'Abrir proyecto') }}</span>
               </span>
             </span>
           </a>
@@ -501,7 +503,7 @@ onBeforeUnmount(() => {
           ref="carousel"
           class="project-carousel"
           :class="{ dragging: isDraggingCarousel }"
-          aria-label="Reels y videos verticales"
+          :aria-label="en ? 'Reels and vertical videos' : 'Reels y videos verticales'"
           @pointerdown="startCarouselDrag"
         @pointermove="moveCarouselDrag"
         @pointerup="stopCarouselDrag"
@@ -533,12 +535,12 @@ onBeforeUnmount(() => {
                 />
               </template>
               <img v-else-if="hasThumbnail(project)" :src="project.thumbnail" alt="" loading="lazy" />
-              <span v-else class="project-media-fallback">Sin medio</span>
+              <span v-else class="project-media-fallback">{{ en ? 'No media' : 'Sin medio' }}</span>
 
               <span class="project-scrim" aria-hidden="true"></span>
 
               <span class="project-topline">
-                <span v-if="project.featured" class="project-badge">Destacado</span>
+                <span v-if="project.featured" class="project-badge">{{ en ? 'Featured' : 'Destacado' }}</span>
                 <span v-else class="project-kicker">{{ project.category }}</span>
                 <span class="project-number">0{{ index + 1 }} / {{ project.year }}</span>
               </span>
@@ -547,7 +549,7 @@ onBeforeUnmount(() => {
                 <span class="project-kicker">{{ project.category }} · {{ project.format }}</span>
                 <strong>{{ project.title }}</strong>
                 <span class="project-client">{{ project.client }}</span>
-                <span class="project-cta">{{ isDirectVideo(project.videoUrl) ? 'Ver pieza' : 'Abrir proyecto' }}</span>
+                <span class="project-cta">{{ isDirectVideo(project.videoUrl) ? (en ? 'Watch' : 'Ver pieza') : (en ? 'Open project' : 'Abrir proyecto') }}</span>
               </span>
             </span>
           </a>
@@ -557,10 +559,10 @@ onBeforeUnmount(() => {
     </div>
     <dialog ref="player" class="retro-player" aria-labelledby="retro-player-title" @close="resetPlayer" @click.self="closePlayer">
       <div v-if="selectedProject" class="player-window">
-        <div class="player-bar"><span id="retro-player-title">▶ LAIA STUDIO MEDIA PLAYER</span><button type="button" aria-label="Cerrar reproductor" @click="closePlayer">×</button></div>
+        <div class="player-bar"><span id="retro-player-title">▶ LAIA STUDIO MEDIA PLAYER</span><button type="button" :aria-label="en ? 'Close player' : 'Cerrar reproductor'" @click="closePlayer">×</button></div>
         <div class="player-inner">
           <video :src="selectedProject.videoUrl" :poster="selectedProject.thumbnail" controls playsinline preload="metadata" />
-          <div class="player-info"><div><strong>{{ selectedProject.title }}</strong><p>{{ selectedProject.client }} · {{ selectedProject.format }}</p></div><a :href="selectedProject.url">Ver proyecto completo ↗</a></div>
+          <div class="player-info"><div><strong>{{ selectedProject.title }}</strong><p>{{ selectedProject.client }} · {{ selectedProject.format }}</p></div><a :href="selectedProject.url">{{ en ? 'View full project ↗' : 'Ver proyecto completo ↗' }}</a></div>
         </div>
       </div>
     </dialog>

@@ -10,11 +10,13 @@ interface HeroMedia {
 }
 
 interface Props {
+  locale?: "es" | "en";
   media: HeroMedia;
   profile: CollectionEntry<'profile'>['data'];
 }
 
-const { media, profile } = Astro.props;
+const { media, profile, locale } = Astro.props;
+const en = locale === "en";
 
 // Sin enlace el monitor sigue siendo el mismo bloque, pero no clicable.
 const Stage = media.href ? 'a' : 'div';
@@ -43,7 +45,7 @@ const heroStats = profile.heroStats.length > 0
       <strong>{profile.role}.</strong>
       {profile.tagline}
     </p>
-    <div class="hero-stats" aria-label="Perfil resumido">
+    <div class="hero-stats" aria-label={en ? 'Profile at a glance' : 'Perfil resumido'}>
       {heroStats.map((stat) => (
         <span>
           <strong>{stat.value}</strong>
@@ -51,7 +53,7 @@ const heroStats = profile.heroStats.length > 0
         </span>
       ))}
     </div>
-    <div class="hero-actions" aria-label="Acciones principales">
+    <div class="hero-actions" aria-label={en ? 'Main actions' : 'Acciones principales'}>
       <a class="button button-primary" href="#work">{profile.primaryCtaLabel}</a>
       <a class="button button-secondary" href="#contact">{profile.secondaryCtaLabel}</a>
     </div>
@@ -59,16 +61,16 @@ const heroStats = profile.heroStats.length > 0
       <div class="retro-editor-title"><span>✦ LAIA STUDIO / EDIT SESSION</span><span>_ □ ×</span></div>
       <div class="edit-ruler"><span>SEQUENCE_01</span><span>00:05</span><span>00:10</span><span>00:15</span></div>
       <div class="edit-tracks">
-        <div class="edit-track"><b>V2</b><i>SUBTÍTULOS</i><i>GRAFISMOS</i><i>ANIMACIÓN</i></div>
-        <div class="edit-track"><b>V1</b><i>SELECCIÓN DE MATERIAL</i><i>MONTAJE</i><i>ADAPTACIÓN A VERTICAL</i></div>
+        <div class="edit-track"><b>V2</b><i>{en ? 'SUBTITLES' : 'SUBTÍTULOS'}</i><i>{en ? 'GRAPHICS' : 'GRAFISMOS'}</i><i>{en ? 'ANIMATION' : 'ANIMACIÓN'}</i></div>
+        <div class="edit-track"><b>V1</b><i>{en ? 'FOOTAGE SELECTS' : 'SELECCIÓN DE MATERIAL'}</i><i>{en ? 'EDITING' : 'MONTAJE'}</i><i>{en ? 'VERTICAL CUT' : 'ADAPTACIÓN A VERTICAL'}</i></div>
         <div class="edit-track"><b>A1</b><i class="edit-audio">{Array.from('▂▅▃▇▂▆▃▅▇▃▂▅▆▂▅▃▇▂▆▃▅▇▃▂▅▆▃▇▅▂▅▆▃▅▂▇▃▆▅▃▇▅▂▆▃▆▃▂▅▇▃▅', (bar, index) => <span style={`--wave-delay: -${index * 47}ms`}>{bar}</span>)}</i></div>
         <div class="edit-playhead"></div>
       </div>
-      <div class="edit-footer"><span>● LAIA STUDIO</span><span>MONTAJE / V01</span></div>
+      <div class="edit-footer"><span>● LAIA STUDIO</span><span>{en ? 'EDIT / V01' : 'MONTAJE / V01'}</span></div>
     </div>
   </div>
 
-  <div class="hero-monitor" aria-label="Trabajo destacado">
+  <div class="hero-monitor" aria-label={en ? 'Featured work' : 'Trabajo destacado'}>
     <div class="monitor-frame">
       <div class="retro-editor-title"><span>MEDIA PLAYER / 01</span><span aria-hidden="true">_ □ ×</span></div>
       <div class="monitor-topbar">
@@ -82,7 +84,7 @@ const heroStats = profile.heroStats.length > 0
       <Stage
         class="monitor-stage"
         href={media.href}
-        aria-label={media.href && media.title ? `Abrir ${media.title}` : undefined}
+        aria-label={media.href && media.title ? `${en ? "Open" : "Abrir"} ${media.title}` : undefined}
       >
         {media.kind === 'video' ? (
           <video src={media.src} autoplay loop muted playsinline preload="metadata" />

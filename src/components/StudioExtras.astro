@@ -1,44 +1,45 @@
 ---
+const en = Astro.props.locale === "en";
 const experiments = [
-  { title: 'Edit Rhythm', type: 'Kinetic typography', description: 'Tipografía, cortes y sincronía con sonido.', style: 'rhythm' },
-  { title: 'Podcast Graphics Pack', type: 'Broadcast design', description: 'Identidad ficticia: cabecera, rótulos y transiciones.', style: 'pod' },
-  { title: 'Spec Beauty Promo', type: 'Concept advertising', description: 'Producto ficticio, composición editorial y grafismo.', style: 'beauty' },
-  { title: 'Audio Reactive Titles', type: 'Sound & motion', description: 'Tipografía y formas sincronizadas con audio.', style: 'audio' },
-  { title: '2D to 3D', type: 'Visual research', description: 'Transformaciones de forma, volumen y material.', style: 'shape' },
+  { title: 'Edit Rhythm', type: 'Kinetic typography', description: en ? 'Typography, cuts and sound sync.' : 'Tipografía, cortes y sincronía con sonido.', style: 'rhythm' },
+  { title: 'Podcast Graphics Pack', type: 'Broadcast design', description: en ? 'A concept identity with an intro, lower thirds and transitions.' : 'Identidad ficticia: cabecera, rótulos y transiciones.', style: 'pod' },
+  { title: 'Spec Beauty Promo', type: 'Concept advertising', description: en ? 'A fictional product with editorial framing and motion graphics.' : 'Producto ficticio, composición editorial y grafismo.', style: 'beauty' },
+  { title: 'Audio Reactive Titles', type: 'Sound & motion', description: en ? 'Typography and shapes synced to audio.' : 'Tipografía y formas sincronizadas con audio.', style: 'audio' },
+  { title: '2D to 3D', type: 'Visual research', description: en ? 'Studies in shape, volume and materials.' : 'Transformaciones de forma, volumen y material.', style: 'shape' },
 ];
 const services = [
-  ['01', 'Social media', 'Reels, TikToks, Shorts y adaptación de formatos.'],
-  ['02', 'Branded content', 'Edición creativa de contenido audiovisual para marcas.'],
-  ['03', 'Podcast & long form', 'Montaje de episodios, entrevistas y selección de clips.'],
-  ['04', 'Motion & postproducción', 'Grafismos, subtítulos, sonido y recursos visuales.'],
+  ['01', 'Social media', en ? 'Reels, TikToks, Shorts and format adaptations.' : 'Reels, TikToks, Shorts y adaptación de formatos.'],
+  ['02', 'Branded content', en ? 'Creative video editing for brands.' : 'Edición creativa de contenido audiovisual para marcas.'],
+  ['03', 'Podcast & long form', en ? 'Editing episodes, interviews and social cutdowns.' : 'Montaje de episodios, entrevistas y selección de clips.'],
+  ['04', 'Motion & postproducción', en ? 'Graphics, subtitles, sound and visual assets.' : 'Grafismos, subtítulos, sonido y recursos visuales.'],
 ];
 ---
 <section id="motion-lab" class="studio-section">
-  <p class="eyebrow">Laboratorio creativo / 01</p>
-  <div class="studio-heading"><h2>Motion <em>Lab.</em></h2><p>Exploraciones personales de motion graphics y edición creativa. Son pruebas no comerciales, concebidas para experimentar con flujos de trabajo asistidos por IA y Codex.</p></div>
+  <p class="eyebrow">{en ? 'Creative lab / 01' : 'Laboratorio creativo / 01'}</p>
+  <div class="studio-heading"><h2>Motion <em>Lab.</em></h2><p>{en ? 'Personal motion graphics and editing experiments exploring what I can make with AI-assisted workflows and Codex.' : 'Exploraciones personales de motion graphics y edición creativa. Son pruebas no comerciales, concebidas para experimentar con flujos de trabajo asistidos por IA y Codex.'}</p></div>
   <article class="lab-card corte-card" aria-labelledby="corte-title">
-    <video controls playsinline preload="none" poster="/uploads/corte-portada.png" aria-label="Demo de Corte">
+    <video controls playsinline preload="none" poster="/uploads/corte-portada.png" aria-label={en ? 'Corte demo' : 'Demo de Corte'}>
       <source src="/uploads/corte-demo.mp4" type="video/mp4" />
-      <a href="/uploads/corte-demo.mp4">Ver la demo de Corte</a>
+      <a href="/uploads/corte-demo.mp4">{en ? 'Watch the Corte demo' : 'Ver la demo de Corte'}</a>
     </video>
     <div class="lab-info">
-      <h3 id="corte-title">Corte — Demo de producto</h3>
-      <p>Demo animada de una app ficticia para revisar montajes. A partir de un comentario en un fotograma, la pieza muestra cómo se revisa el cambio y se aprueba la nueva versión. Concebí y dirigí la demo, definiendo la interfaz, el guion visual y el ritmo del montaje. La produje en Remotion con ayuda de Codex.</p>
-      <p><strong>Mi rol</strong> · Concepto, dirección creativa y montaje<br />
-      <strong>Herramientas</strong> · Remotion y Codex (IA)</p>
+      <h3 id="corte-title">{en ? 'Corte — Product demo' : 'Corte — Demo de producto'}</h3>
+      <p>{en ? 'An animated demo for a fictional video review app. A comment on a specific frame leads to an edit, a new version and final approval. I conceived and directed the piece, shaping the interface, visual story and pacing. I produced it in Remotion with help from Codex.' : 'Demo animada de una app ficticia para revisar montajes. A partir de un comentario en un fotograma, la pieza muestra cómo se revisa el cambio y se aprueba la nueva versión. Concebí y dirigí la demo, definiendo la interfaz, el guion visual y el ritmo del montaje. La produje en Remotion con ayuda de Codex.'}</p>
+      <p><strong>{en ? 'My role' : 'Mi rol'}</strong> {en ? "· Concept, creative direction and editing" : "· Concepto, dirección creativa y montaje"}<br />
+      <strong>{en ? 'Tools' : 'Herramientas'}</strong> {en ? "· Remotion and Codex (AI)" : "· Remotion y Codex (IA)"}</p>
     </div>
   </article>
   <div class="lab-grid">
     {experiments.map((item, i) => <article class="lab-card">
       <div class:list={['lab-art', item.style]} aria-hidden="true"><span class="lab-index">TEST_0{i+1}</span><span class="lab-symbol">{['CUT','ON AIR','FORM','≋','◈'][i]}</span><span class="lab-state">CONCEPT / 2026</span></div>
-      <div class="lab-info"><small>{item.type} · Concepto pendiente de producción</small><h3>{item.title}</h3><p>{item.description}</p></div>
+      <div class="lab-info"><small>{item.type} {en ? "· In development" : "· Concepto pendiente de producción"}</small><h3>{item.title}</h3><p>{item.description}</p></div>
     </article>)}
   </div>
 </section>
 <section id="services" class="studio-section">
-  <p class="eyebrow">Freelance / 02</p><div class="studio-heading"><h2>¿Qué <em>editamos?</em></h2><p>Desde el material bruto hasta la pieza final, con criterio narrativo y atención al detalle.</p></div>
+  <p class="eyebrow">Freelance / 02</p><div class="studio-heading"><h2>{en ? "What I" : "¿Qué"} <em>{en ? "edit" : "editamos?"}</em></h2><p>{en ? 'From raw footage to the final cut, with attention to the story and the details.' : 'Desde el material bruto hasta la pieza final, con criterio narrativo y atención al detalle.'}</p></div>
   <div class="service-grid">{services.map(([num,title,description]) => <article><span>{num} /</span><h3>{title}</h3><p>{description}</p></article>)}</div>
-  <a class="button button-primary" href="#contact">Hablemos de tu proyecto ↗</a>
+  <a class="button button-primary" href="#contact">{en ? 'Let’s talk about your project ↗' : 'Hablemos de tu proyecto ↗'}</a>
 </section>
 <style>
 .corte-card{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center;margin-bottom:16px}
