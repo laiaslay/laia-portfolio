@@ -8,6 +8,7 @@ type Project = {
   client: string;
   year: number;
   role: string;
+  contribution?: string;
   category: string;
   format: string;
   summary: string;
@@ -606,7 +607,7 @@ onBeforeUnmount(() => {
         <div class="player-bar"><span id="retro-player-title">▶ LAIA STUDIO MEDIA PLAYER</span><button type="button" :aria-label="en ? 'Close player' : 'Cerrar reproductor'" @click="closePlayer">×</button></div>
         <div class="player-inner">
           <video :src="selectedProject.videoUrl" :poster="selectedProject.thumbnail" controls playsinline preload="metadata" />
-          <div class="player-info"><div><strong>{{ selectedProject.title }}</strong><p>{{ selectedProject.client }} · {{ selectedProject.format }}</p></div><a :href="selectedProject.url">{{ en ? 'View full project ↗' : 'Ver proyecto completo ↗' }}</a></div>
+          <div class="player-info"><div><strong>{{ selectedProject.title }}</strong><p>{{ selectedProject.client }} · {{ selectedProject.format }}</p><p v-if="selectedProject.contribution">{{ en ? "My contribution" : "Mi trabajo" }} · {{ selectedProject.contribution }}</p></div><a :href="selectedProject.url">{{ en ? 'View full project ↗' : 'Ver proyecto completo ↗' }}</a></div>
         </div>
       </div>
     </dialog>

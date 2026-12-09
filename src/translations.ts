@@ -39,8 +39,48 @@ const projectTerms: Record<string, string> = {
   'Proyectos personales y de formación': 'Personal projects and coursework',
 };
 
+function projectContribution(project: CollectionEntry<'projects'>, locale: Locale) {
+  const en = locale === 'en';
+  const edit = en
+    ? 'Selected the best moments from the raw footage, edited the clip and added subtitles.'
+    : 'Seleccioné los mejores momentos del material bruto, edité el vídeo y añadí los subtítulos.';
+
+  if (project.slug === 'crisalide-test-03') {
+    return en
+      ? 'I edited full episodes of Retratadas and Mucho Texto. For the social clips, I selected the best moments, edited them and added subtitles.'
+      : 'Edité episodios completos de Retratadas y Mucho Texto. Para los cortes de redes, seleccioné los mejores momentos, los edité y añadí los subtítulos.';
+  }
+
+  if (project.slug === '2026-entrevista-nil-moliner') {
+    return en
+      ? 'I handled the video production on TriCaster, then selected the best moments, edited the clip and added subtitles.'
+      : 'Realicé el vídeo con TriCaster. Después seleccioné los mejores momentos, edité el corte y añadí los subtítulos.';
+  }
+
+  if (project.slug === 'loft-nina') {
+    return en
+      ? 'I worked from the recording I was given. I selected the best moments, edited the clip and added subtitles.'
+      : 'Me pasaron el vídeo ya realizado. Seleccioné los mejores momentos, edité el corte y añadí los subtítulos.';
+  }
+
+  const { workSection, category } = project.data;
+  if (category === 'Podcast' || project.slug === '2026-fragmento-retratadas') {
+    return en
+      ? 'I edited the full episode. For this clip, I selected the best moments, edited them and added subtitles.'
+      : 'Edité el episodio completo. Para este corte, seleccioné los mejores momentos, los edité y añadí los subtítulos.';
+  }
+
+  if (workSection === 'codigo-nuevo') return edit;
+  if (workSection === 'Sí a tot' || workSection === 'Loft' || workSection === 'Catalunya Radio') {
+    return en
+      ? 'I filmed the material, selected the best moments, edited the clip and added subtitles.'
+      : 'Grabé el material, seleccioné los mejores momentos, edité el vídeo y añadí los subtítulos.';
+  }
+  return undefined;
+}
+
 export function localizeProject(project: CollectionEntry<'projects'>, locale: Locale) {
-  const data = project.data;
+  const data = { ...project.data, contribution: projectContribution(project, locale) };
   if (locale === 'es') return data;
   const [title, summary] = projectEnglish[project.slug] ?? [data.title, data.summary];
   return { ...data, title, summary, category: projectTerms[data.category] ?? data.category,

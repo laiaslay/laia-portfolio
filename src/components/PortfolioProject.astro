@@ -77,8 +77,8 @@ const embedUrl = getEmbedUrl(primaryMedia?.videoUrl);
           <dd>{data.client}</dd>
         </div>
         <div>
-          <dt>{profileData.projectRoleLabel}</dt>
-          <dd>{data.role}</dd>
+          <dt>{data.contribution ? (en ? "My contribution" : "Mi trabajo") : profileData.projectRoleLabel}</dt>
+          <dd>{data.contribution ?? data.role}</dd>
         </div>
         <div>
           <dt>{profileData.projectFormatLabel}</dt>
@@ -141,6 +141,7 @@ const embedUrl = getEmbedUrl(primaryMedia?.videoUrl);
                     )}
                   </div>
                   <h3>{title}</h3>
+                  {data.contribution && <p>{en ? "My contribution" : "Mi trabajo"} · {data.contribution}</p>}
                 </article>
               );
             })}
