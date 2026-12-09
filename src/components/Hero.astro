@@ -61,7 +61,7 @@ const heroStats = profile.heroStats.length > 0
       <div class="edit-tracks">
         <div class="edit-track"><b>V2</b><i>SUBTÍTULOS</i><i>GRAFISMOS</i><i>ANIMACIÓN</i></div>
         <div class="edit-track"><b>V1</b><i>SELECCIÓN DE MATERIAL</i><i>MONTAJE</i><i>ADAPTACIÓN A VERTICAL</i></div>
-        <div class="edit-track"><b>A1</b><i class="edit-audio">{Array.from('▂▅▃▇▂▆▃▅▇▃▂▅▆▂▅▃▇▂▆▃▅▇▃▂▅▆', (bar, index) => <span style={`--wave-delay: -${index * 47}ms`}>{bar}</span>)}</i></div>
+        <div class="edit-track"><b>A1</b><i class="edit-audio">{Array.from('▂▅▃▇▂▆▃▅▇▃▂▅▆▂▅▃▇▂▆▃▅▇▃▂▅▆▃▇▅▂▅▆▃▅▂▇▃▆▅▃▇▅▂▆▃▆▃▂▅▇▃▅', (bar, index) => <span style={`--wave-delay: -${index * 47}ms`}>{bar}</span>)}</i></div>
         <div class="edit-playhead"></div>
       </div>
       <div class="edit-footer"><span>● LAIA STUDIO</span><span>MONTAJE / V01</span></div>
@@ -132,6 +132,34 @@ const heroStats = profile.heroStats.length > 0
       requestAnimationFrame(tick);
     }
   }
+
+  const timeline = document.querySelector<HTMLElement>('.edit-timeline');
+  const tracks = timeline?.querySelector<HTMLElement>('.edit-tracks');
+  const audioTrack = tracks?.querySelector<HTMLElement>('.edit-audio');
+
+  if (timeline && tracks && audioTrack) {
+    const clips = tracks.querySelectorAll<HTMLElement>('.edit-track i:not(.edit-audio)');
+
+    timeline.addEventListener('pointermove', (event) => {
+      if (event.pointerType !== 'mouse') return;
+
+      const { left, right } = audioTrack.getBoundingClientRect();
+      const position = Math.min(Math.max(event.clientX, left), right - 1);
+      const trackLeft = tracks.getBoundingClientRect().left;
+      tracks.style.setProperty('--scrub-x', `${position - trackLeft}px`);
+      timeline.classList.add('is-scrubbing');
+
+      for (const clip of clips) {
+        const bounds = clip.getBoundingClientRect();
+        clip.classList.toggle('is-selected', position >= bounds.left && position < bounds.right);
+      }
+    });
+
+    timeline.addEventListener('pointerleave', () => {
+      timeline.classList.remove('is-scrubbing');
+      for (const clip of clips) clip.classList.remove('is-selected');
+    });
+  }
 </script>
 
 <style>
@@ -152,12 +180,17 @@ const heroStats = profile.heroStats.length > 0
 @media(prefers-reduced-motion:no-preference){.name-sparkle{animation:studio-star 3s ease-in-out infinite}@keyframes studio-star{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.65;transform:scale(.8)}}}
 @media(max-width:500px){.name-orbit{inset:26% 0 12%}.name-sparkle{right:1%}}
 .edit-track i:not(.edit-audio){white-space:normal;overflow-wrap:anywhere;align-content:center}
-.edit-audio span{display:inline-block;transform-origin:center bottom}
+.edit-track i.edit-audio{display:flex;align-items:flex-end;justify-content:space-between;letter-spacing:0;padding:4px 2px}
+.edit-audio span{flex:1;min-width:0;text-align:center;transform-origin:center bottom}
+.edit-playhead{pointer-events:none}
+.edit-timeline.is-scrubbing .edit-playhead{left:var(--scrub-x);animation:none}
+.edit-track i.is-selected{background:#a780d1;color:#211133;box-shadow:inset 0 0 0 1px #f4dcff}
+.edit-track:nth-child(2) i.is-selected{background:#d77eac;color:#301126}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .edit-timeline:hover .edit-audio span{animation:timeline-wave .66s var(--wave-delay) ease-in-out infinite alternate}
+  .edit-timeline.is-scrubbing .edit-audio span{animation:timeline-wave .66s var(--wave-delay) ease-in-out infinite alternate}
 }
 @keyframes timeline-wave{
-  from{transform:scaleY(.65)}
-  to{transform:scaleY(1.25)}
+  from{transform:scaleY(.35)}
+  to{transform:scaleY(1.4)}
 }
 </style>
