@@ -1,7 +1,6 @@
 ---
 const experiments = [
   { title: 'Edit Rhythm', type: 'Kinetic typography', description: 'Tipografía, cortes y sincronía con sonido.', style: 'rhythm' },
-  { title: 'Laia Studio OS', type: 'UI motion', description: 'Ventanas retro, cursores y timelines animadas.', style: 'os' },
   { title: 'Podcast Graphics Pack', type: 'Broadcast design', description: 'Identidad ficticia: cabecera, rótulos y transiciones.', style: 'pod' },
   { title: 'Spec Beauty Promo', type: 'Concept advertising', description: 'Producto ficticio, composición editorial y grafismo.', style: 'beauty' },
   { title: 'Audio Reactive Titles', type: 'Sound & motion', description: 'Tipografía y formas sincronizadas con audio.', style: 'audio' },
@@ -17,9 +16,21 @@ const services = [
 <section id="motion-lab" class="studio-section">
   <p class="eyebrow">Laboratorio creativo / 01</p>
   <div class="studio-heading"><h2>Motion <em>Lab.</em></h2><p>Exploraciones personales de motion graphics y edición creativa. Son pruebas no comerciales, concebidas para experimentar con flujos de trabajo asistidos por IA y Codex.</p></div>
+  <article class="lab-card corte-card" aria-labelledby="corte-title">
+    <video controls playsinline preload="none" poster="/uploads/corte-portada.png" aria-label="Demo de Corte">
+      <source src="/uploads/corte-demo.mp4" type="video/mp4" />
+      <a href="/uploads/corte-demo.mp4">Ver la demo de Corte</a>
+    </video>
+    <div class="lab-info">
+      <h3 id="corte-title">Corte — Demo de producto dirigida por Laia Serrano</h3>
+      <p>Demo animada de una app ficticia para revisar montajes. A partir de un comentario en un fotograma, la pieza muestra cómo se revisa el cambio y se aprueba la nueva versión. Concebí y dirigí la demo, definiendo la interfaz, el guion visual y el ritmo del montaje. La produje en Remotion con ayuda de Codex.</p>
+      <p><strong>Mi rol</strong> · Concepto, dirección creativa y montaje<br />
+      <strong>Herramientas</strong> · Remotion y Codex (IA)</p>
+    </div>
+  </article>
   <div class="lab-grid">
     {experiments.map((item, i) => <article class="lab-card">
-      <div class:list={['lab-art', item.style]} aria-hidden="true"><span class="lab-index">TEST_0{i+1}</span><span class="lab-symbol">{['CUT','▣','ON AIR','FORM','≋','◈'][i]}</span><span class="lab-state">CONCEPT / 2026</span></div>
+      <div class:list={['lab-art', item.style]} aria-hidden="true"><span class="lab-index">TEST_0{i+1}</span><span class="lab-symbol">{['CUT','ON AIR','FORM','≋','◈'][i]}</span><span class="lab-state">CONCEPT / 2026</span></div>
       <div class="lab-info"><small>{item.type} · Concepto pendiente de producción</small><h3>{item.title}</h3><p>{item.description}</p></div>
     </article>)}
   </div>
@@ -30,9 +41,14 @@ const services = [
   <a class="button button-primary" href="#contact">Hablemos de tu proyecto ↗</a>
 </section>
 <style>
+.corte-card{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center;margin-bottom:16px}
+.corte-card video{display:block;width:100%;aspect-ratio:16/9;background:#191c18}
+.corte-card .lab-info p + p{margin-top:12px}
+@media(max-width:850px){.corte-card{grid-template-columns:1fr}}
+
 .studio-section{width:min(100%,var(--max));margin:auto;padding:clamp(54px,8vw,110px) var(--gutter);border-top:1px solid var(--line)}
 .studio-heading{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:24px;margin:18px 0 34px}
 .studio-heading h2{font:800 clamp(3rem,8vw,7rem)/.9 var(--font-display);margin:0}.studio-heading em{font-style:normal;color:var(--accent-secondary)}.studio-heading p,.lab-info p,.service-grid p{color:var(--muted);line-height:1.6;margin:0}
-.lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.lab-card,.service-grid article{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}.lab-art{aspect-ratio:16/10;display:grid;place-items:center;position:relative;overflow:hidden;color:#fff;background:#241C2F}.lab-index,.lab-state{position:absolute;font:11px var(--font-mono);left:14px;top:12px}.lab-state{top:auto;bottom:12px}.lab-symbol{font:800 clamp(2rem,5vw,4.5rem) var(--font-display);letter-spacing:-.04em}.rhythm{background:#9E2865}.os{background:#61469C}.pod{background:#533762}.beauty{background:#853E78}.audio{background:#49346F}.shape{background:#382650}.lab-card:hover,.service-grid article:hover{border-color:var(--accent-secondary)}.lab-info{padding:18px}.lab-info small,.service-grid span{font:11px var(--font-mono);color:var(--muted)}.lab-info h3,.service-grid h3{font:700 1.8rem var(--font-display);margin:8px 0}.service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px}.service-grid article{padding:22px}
+.lab-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.lab-card,.service-grid article{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}.lab-art{aspect-ratio:16/10;display:grid;place-items:center;position:relative;overflow:hidden;color:#fff;background:#241C2F}.lab-index,.lab-state{position:absolute;font:11px var(--font-mono);left:14px;top:12px}.lab-state{top:auto;bottom:12px}.lab-symbol{font:800 clamp(2rem,5vw,4.5rem) var(--font-display);letter-spacing:-.04em}.rhythm{background:#9E2865}.pod{background:#533762}.beauty{background:#853E78}.audio{background:#49346F}.shape{background:#382650}.lab-card:hover,.service-grid article:hover{border-color:var(--accent-secondary)}.lab-info{padding:18px}.lab-info small,.service-grid span{font:11px var(--font-mono);color:var(--muted)}.lab-info h3,.service-grid h3{font:700 1.8rem var(--font-display);margin:8px 0}.service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:24px}.service-grid article{padding:22px}
 @media(max-width:850px){.lab-grid,.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.studio-heading,.lab-grid,.service-grid{grid-template-columns:1fr}}
 </style>
