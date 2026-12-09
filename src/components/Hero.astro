@@ -59,9 +59,9 @@ const heroStats = profile.heroStats.length > 0
       <div class="retro-editor-title"><span>✦ LAIA STUDIO / EDIT SESSION</span><span>_ □ ×</span></div>
       <div class="edit-ruler"><span>SEQUENCE_01</span><span>00:05</span><span>00:10</span><span>00:15</span></div>
       <div class="edit-tracks">
-        <div class="edit-track"><b>V2</b><i>TITULAR</i><i>RÓTULO</i><i>SUBTÍTULOS</i></div>
-        <div class="edit-track"><b>V1</b><i>APERTURA</i><i>ENTREVISTA</i><i>CIERRE</i></div>
-        <div class="edit-track"><b>A1</b><i class="edit-audio">▂▅▃▇▂▆▃▅▇▃▂▅▆▂▅▃▇▂▆▃▅▇▃▂▅▆</i></div>
+        <div class="edit-track"><b>V2</b><i>SUBTÍTULOS</i><i>GRAFISMOS</i><i>ANIMACIÓN</i></div>
+        <div class="edit-track"><b>V1</b><i>SELECCIÓN DE MATERIAL</i><i>MONTAJE</i><i>ADAPTACIÓN A VERTICAL</i></div>
+        <div class="edit-track"><b>A1</b><i class="edit-audio">{Array.from('▂▅▃▇▂▆▃▅▇▃▂▅▆▂▅▃▇▂▆▃▅▇▃▂▅▆', (bar, index) => <span style={`--wave-delay: -${index * 47}ms`}>{bar}</span>)}</i></div>
         <div class="edit-playhead"></div>
       </div>
       <div class="edit-footer"><span>● LAIA STUDIO</span><span>MONTAJE / V01</span></div>
@@ -151,4 +151,13 @@ const heroStats = profile.heroStats.length > 0
 .monitor-frame{border-radius:8px}
 @media(prefers-reduced-motion:no-preference){.name-sparkle{animation:studio-star 3s ease-in-out infinite}@keyframes studio-star{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.65;transform:scale(.8)}}}
 @media(max-width:500px){.name-orbit{inset:26% 0 12%}.name-sparkle{right:1%}}
+.edit-track i:not(.edit-audio){white-space:normal;overflow-wrap:anywhere;align-content:center}
+.edit-audio span{display:inline-block;transform-origin:center bottom}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .edit-timeline:hover .edit-audio span{animation:timeline-wave .66s var(--wave-delay) ease-in-out infinite alternate}
+}
+@keyframes timeline-wave{
+  from{transform:scaleY(.65)}
+  to{transform:scaleY(1.25)}
+}
 </style>
