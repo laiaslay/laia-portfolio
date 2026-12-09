@@ -101,6 +101,7 @@ function cardClick(event: MouseEvent) {
  event.preventDefault(); openProject(a.href);
 }
 const activeSectionId = ref('');
+const showFullCatalog = ref(false);
 const isDraggingCarousel = ref(false);
 const shouldCancelCarouselClick = ref(false);
 
@@ -374,6 +375,7 @@ function handleProjectClick(event: MouseEvent) {
 }
 
 function selectSection(sectionId: string) {
+  if (activeSection.value?.id !== sectionId) showFullCatalog.value = false;
   activeSectionId.value = sectionId;
   carousel.value?.scrollTo({ left: 0, behavior: 'smooth' });
 }
@@ -434,7 +436,7 @@ onBeforeUnmount(() => {
       </button>
     </div>
 
-    <div v-if="activeSection" class="work-section-panel" :key="activeSection.id">
+    <div v-if="activeSection" id="work-catalog" class="work-section-panel" :class="{ 'mobile-catalog-preview': !showFullCatalog, 'catalog-has-horizontal': activeSection.horizontalProjects.length }" :key="activeSection.id">
       <div class="work-section-intro">
         <div>
           <p class="work-label">{{ props.copy.blockLabel }}</p>
@@ -442,6 +444,17 @@ onBeforeUnmount(() => {
         </div>
         <p v-if="activeSection.summary">{{ activeSection.summary }}</p>
       </div>
+
+      <button
+        v-if="activeSection.projects.length > 1"
+        type="button"
+        class="button button-secondary mobile-catalog-toggle"
+        aria-controls="work-catalog"
+        :aria-expanded="showFullCatalog"
+        @click="showFullCatalog = !showFullCatalog"
+      >
+        {{ showFullCatalog ? (en ? 'Show fewer' : 'Ver menos') : (en ? 'View all' : 'Ver todos') }}
+      </button>
 
       <p v-if="!activeSection.projects.length" class="work-empty">{{ en ? 'New work coming soon.' : 'Próximamente: nuevas piezas de este apartado.' }}</p>
       <div v-if="activeSection.horizontalProjects.length" class="work-block work-block-horizontal">
@@ -625,13 +638,43 @@ onBeforeUnmount(() => {
 .featured-work-play{position:absolute;inset:auto 10px 10px auto;display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:#1a1025;color:white}
 .featured-work-copy{display:grid;gap:4px;padding:12px}
 .featured-work-copy span{color:var(--muted);font-size:.85rem}
-@media(max-width:650px){
-  .featured-work-grid{gap:8px}
-  .featured-work-card{width:96%}
-  .featured-work-copy{padding:8px;overflow-wrap:anywhere}
-  .featured-work-copy strong{font-size:.85rem}
-  .featured-work-copy span{font-size:.75rem}
+@media (min-width: 621px) and (max-width: 650px) {
+  .featured-work-grid { gap: 8px; }
+  .featured-work-card { width: 96%; }
+  .featured-work-copy { padding: 8px; overflow-wrap: anywhere; }
+  .featured-work-copy strong { font-size: .85rem; }
+  .featured-work-copy span { font-size: .75rem; }
 }
+
+.mobile-catalog-toggle { display: none; }
+
+@media (max-width: 620px) {
+  .work-section { padding-block: 36px; }
+  .work-section .section-heading { margin-bottom: 20px; }
+  .featured-work-grid {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 5px 5px 12px;
+  }
+  .featured-work-card {
+    flex: 0 0 min(68%, 250px);
+    scroll-snap-align: start;
+  }
+  .featured-work-card-horizontal { flex-basis: min(80%, 320px); }
+  .featured-work-copy { padding: 10px; }
+  .work-section-intro { display: none; }
+  .mobile-catalog-toggle { display: inline-flex; margin-bottom: 12px; }
+  .mobile-catalog-preview .social-groups > .work-block:not(:first-child),
+  .mobile-catalog-preview .social-reels > .project-card:not(:first-child),
+  .mobile-catalog-preview .horizontal-projects > .project-card:not(:first-child),
+  .mobile-catalog-preview .project-carousel > .project-card:not(:first-child),
+  .mobile-catalog-preview.catalog-has-horizontal .work-block:not(.work-block-horizontal) { display: none; }
+  .mobile-catalog-preview .social-client { font-size: 1.35rem; }
+  .mobile-catalog-preview :is(.social-reels, .project-carousel) .project-card { flex-basis: min(48vw, 190px); }
+}
+
 
 .retro-player{padding:0;border:1px solid #c9b6ff;border-radius:8px;width:min(760px,94vw);max-height:92dvh;background:var(--surface);color:var(--text);box-shadow:0 24px 100px #0009;overflow:auto}
 .retro-player::backdrop{background:#100b18d9;backdrop-filter:blur(8px)}
