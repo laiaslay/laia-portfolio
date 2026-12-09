@@ -429,7 +429,6 @@ onBeforeUnmount(() => {
         @click="selectSection(section.id)"
       >
         <span>{{ section.title }}</span>
-        <small>{{ section.projects.length }} {{ section.projects.length === 1 ? (en ? 'piece' : 'pieza') : (en ? 'pieces' : 'piezas') }}</small>
       </button>
     </div>
 

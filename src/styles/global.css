@@ -809,27 +809,20 @@ button {
 }
 
 .work-section-tabs {
-  display: flex;
-  gap: 10px;
-  margin: -8px calc(var(--gutter) * -1) 30px;
-  padding: 8px var(--gutter) 10px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  scroll-padding-inline: var(--gutter);
-}
-
-.work-section-tabs::-webkit-scrollbar {
-  display: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1.5vw, 16px);
+  margin: 0 0 30px;
 }
 
 .work-section-tab {
-  display: inline-grid;
-  flex: 0 0 auto;
-  gap: 5px;
-  min-width: min(220px, 72vw);
-  padding: 14px 16px;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: clamp(58px, 8vw, 108px);
+  padding: clamp(8px, 2vw, 24px) 5px;
   color: var(--text);
-  text-align: left;
+  text-align: center;
   background: var(--surface-tint);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -850,18 +843,10 @@ button {
 
 .work-section-tab span {
   font-family: var(--font-display);
-  font-size: 1.02rem;
+  font-size: clamp(1.05rem, 3.2vw, 2.45rem);
   font-weight: 800;
   letter-spacing: 0;
-  line-height: 1;
-}
-
-.work-section-tab small {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  line-height: 1.1;
 }
 
 .work-section-panel {
