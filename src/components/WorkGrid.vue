@@ -54,6 +54,31 @@ const props = defineProps<{
 }>();
 
 const en = props.locale === "en";
+const featuredProjects = [
+  {
+    slug: '2026-marina-vilalta-la-pastora-mes-vella-de-catalunya',
+    title: 'Berta Aroca · Marina Vilalta',
+    credit: en ? 'Production and editing for Sí a tot' : 'Realización y edición para Sí a tot',
+  },
+  {
+    slug: 'codigo-nuevo-rrss',
+    title: 'ARPÍAS',
+    credit: en ? 'Editing a vertical brand video' : 'Edición de una pieza de marca en vertical',
+  },
+  {
+    slug: 'crisalide-test-03',
+    title: en ? 'Retratadas and Mucho Texto' : 'Retratadas y Mucho Texto',
+    credit: en ? 'Video podcast editing showreel' : 'Showreel de edición de videopodcast',
+  },
+].flatMap((item) => {
+  const project = props.projects.find((entry) => entry.url.endsWith('/' + item.slug + '/'));
+  if (!project) return [];
+  const preview = project.videoUrl?.includes('res.cloudinary.com/')
+    ? project.videoUrl.replace(/\.mp4$/, '.jpg')
+    : project.thumbnail;
+  return [{ ...item, project, preview }];
+});
+
 const carousel = ref<HTMLElement | null>(null);
 const player = ref<HTMLDialogElement | null>(null);
 const selectedProject = ref<Project | null>(null);
@@ -374,6 +399,22 @@ onBeforeUnmount(() => {
       <h2 id="work-heading">{{ props.copy.title }}</h2>
     </div>
 
+    <section v-if="featuredProjects.length" class="featured-work" aria-labelledby="featured-work-heading">
+      <h3 id="featured-work-heading">{{ en ? 'Featured work' : 'Destacados' }}</h3>
+      <div class="featured-work-grid">
+        <a v-for="item in featuredProjects" :key="item.slug" class="featured-work-card" :href="item.project.url" @click="cardClick">
+          <div class="featured-work-image">
+            <img v-if="item.preview" :src="item.preview" alt="" loading="lazy" decoding="async" />
+            <span class="featured-work-play" aria-hidden="true">▶</span>
+          </div>
+          <div class="featured-work-copy">
+            <strong>{{ item.title }}</strong>
+            <span>{{ item.credit }}</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
     <div v-if="workSections.length > 1" class="work-section-tabs" :aria-label="en ? 'Work categories' : 'Bloques de trabajo'">
       <button
         v-for="section in workSections"
@@ -569,6 +610,18 @@ onBeforeUnmount(() => {
   </section>
 </template>
 <style scoped>
+.featured-work{margin-bottom:28px}
+.featured-work h3{margin:0 0 12px;font:700 .85rem var(--font-mono);text-transform:uppercase;letter-spacing:.1em}
+.featured-work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.featured-work-card{display:block;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);text-decoration:none}
+.featured-work-card:is(:hover,:focus-visible){border-color:var(--accent-secondary)}
+.featured-work-image{position:relative;aspect-ratio:16/10;background:var(--bg-soft)}
+.featured-work-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.featured-work-play{position:absolute;inset:auto 10px 10px auto;display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:#1a1025;color:white}
+.featured-work-copy{display:grid;gap:4px;padding:12px}
+.featured-work-copy span{color:var(--muted);font-size:.85rem}
+@media(max-width:650px){.featured-work-grid{grid-template-columns:1fr}}
+
 .retro-player{padding:0;border:1px solid #c9b6ff;border-radius:8px;width:min(760px,94vw);max-height:92dvh;background:var(--surface);color:var(--text);box-shadow:0 24px 100px #0009;overflow:auto}
 .retro-player::backdrop{background:#100b18d9;backdrop-filter:blur(8px)}
 .player-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;background:linear-gradient(#ead8ff,#b69add 46%,#8963b6 52%,#6e478f);color:#281537;font:600 11px var(--font-mono)}
