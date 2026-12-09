@@ -602,6 +602,7 @@ onBeforeUnmount(() => {
       </div>
 
     </div>
+    <a class="button button-secondary motion-lab-link" href="#motion-lab">{{ en ? 'View Motion Lab ↗' : 'Ver Motion Lab ↗' }}</a>
     <dialog ref="player" class="retro-player" aria-labelledby="retro-player-title" @close="resetPlayer" @click.self="closePlayer">
       <div v-if="selectedProject" class="player-window">
         <div class="player-bar"><span id="retro-player-title">▶ LAIA STUDIO MEDIA PLAYER</span><button type="button" :aria-label="en ? 'Close player' : 'Cerrar reproductor'" @click="closePlayer">×</button></div>
@@ -614,6 +615,7 @@ onBeforeUnmount(() => {
   </section>
 </template>
 <style scoped>
+.motion-lab-link{margin-top:24px}
 .featured-work{margin-bottom:28px}
 .featured-work h3{margin:0 0 12px;font:700 1.221875rem var(--font-mono);text-transform:uppercase;letter-spacing:.1em}
 .featured-work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;justify-items:center;gap:16px}
