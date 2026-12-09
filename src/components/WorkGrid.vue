@@ -615,7 +615,7 @@ onBeforeUnmount(() => {
 </template>
 <style scoped>
 .featured-work{margin-bottom:28px}
-.featured-work h3{margin:0 0 12px;font:700 .9775rem var(--font-mono);text-transform:uppercase;letter-spacing:.1em}
+.featured-work h3{margin:0 0 12px;font:700 1.221875rem var(--font-mono);text-transform:uppercase;letter-spacing:.1em}
 .featured-work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;justify-items:center;gap:16px}
 .featured-work-card{display:block;width:88%;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);text-decoration:none}
 .featured-work-card:is(:hover,:focus-visible){border-color:var(--accent-secondary)}
