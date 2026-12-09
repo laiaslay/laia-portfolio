@@ -218,6 +218,8 @@ async function playPreview(event: Event) {
     return;
   }
 
+  if (video.loop) return;
+
   const timer = window.setTimeout(() => {
     video.pause();
     video.currentTime = previewStart;
@@ -402,9 +404,10 @@ onBeforeUnmount(() => {
     <section v-if="featuredProjects.length" class="featured-work" aria-labelledby="featured-work-heading">
       <h3 id="featured-work-heading">{{ en ? 'Featured work' : 'Destacados' }}</h3>
       <div class="featured-work-grid">
-        <a v-for="item in featuredProjects" :key="item.slug" class="featured-work-card" :class="{ 'featured-work-card-horizontal': item.project.format === '16:9' }" :href="item.project.url" @click="cardClick">
+        <a v-for="item in featuredProjects" :key="item.slug" class="featured-work-card" :class="{ 'featured-work-card-horizontal': item.project.format === '16:9' }" :href="item.project.url" @click="cardClick" @mouseenter="playPreview" @mouseleave="stopPreview" @focusin="playPreview" @focusout="stopPreview">
           <div class="featured-work-image">
-            <img v-if="item.preview" :src="item.preview" alt="" loading="lazy" decoding="async" />
+            <video v-if="isDirectVideo(item.project.videoUrl)" data-preview-video :src="item.project.videoUrl" :poster="item.preview" muted playsinline loop preload="none" />
+            <img v-else-if="item.preview" :src="item.preview" alt="" loading="lazy" decoding="async" />
             <span class="featured-work-play" aria-hidden="true">▶</span>
           </div>
           <div class="featured-work-copy">
@@ -617,7 +620,7 @@ onBeforeUnmount(() => {
 .featured-work-card:is(:hover,:focus-visible){border-color:var(--accent-secondary)}
 .featured-work-image{position:relative;aspect-ratio:9/16;background:var(--bg-soft)}
 .featured-work-card-horizontal .featured-work-image{aspect-ratio:16/9}
-.featured-work-image img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.featured-work-image img,.featured-work-image video{display:block;width:100%;height:100%;object-fit:cover;object-position:center 42%}
 .featured-work-play{position:absolute;inset:auto 10px 10px auto;display:grid;place-items:center;width:34px;height:34px;border-radius:4px;background:#1a1025;color:white}
 .featured-work-copy{display:grid;gap:4px;padding:12px}
 .featured-work-copy span{color:var(--muted);font-size:.85rem}
