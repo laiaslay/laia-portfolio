@@ -204,3 +204,11 @@ const marqueeLoopItems = Array.from({ length: 4 }, () => marqueeItems).flat();
     <span>{profileData.location} · {profileData.footerNote}</span>
   </footer>
 </BaseLayout>
+
+<style>
+  @media (max-width: 620px) {
+    .home-hero { min-height: 0; }
+    .home-hero :global(.hero-shell) { padding-block: 24px; }
+    .home-hero :global(.hero-monitor) { display: none; }
+  }
+</style>
