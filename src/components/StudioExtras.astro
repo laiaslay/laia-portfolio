@@ -11,11 +11,14 @@ const services = [
   <p class="eyebrow">{en ? 'Creative lab / 01' : 'Laboratorio creativo / 01'}</p>
   <div class="studio-heading"><h2>Motion <em>Lab.</em></h2><p>{en ? 'Personal motion graphics and editing experiments exploring what I can make with AI-assisted workflows and Codex.' : 'Exploraciones personales de motion graphics y edición creativa. Son pruebas no comerciales, concebidas para experimentar con flujos de trabajo asistidos por IA y Codex.'}</p></div>
   <article class="lab-card corte-card" aria-labelledby="corte-title">
-    <video controls playsinline preload="none" poster="/uploads/corte-portada.png" aria-label={en ? 'Corte demo' : 'Demo de Corte'}>
+    <button class="lab-toggle" type="button" aria-expanded="false" aria-controls="corte-preview corte-details">
+      {en ? 'Corte — Product demo' : 'Corte — Demo de producto'}<span aria-hidden="true">▾</span>
+    </button>
+    <video id="corte-preview" controls playsinline preload="none" poster="/uploads/corte-portada.png" aria-label={en ? 'Corte demo' : 'Demo de Corte'}>
       <source src="/uploads/corte-demo.mp4" type="video/mp4" />
       <a href="/uploads/corte-demo.mp4">{en ? 'Watch the Corte demo' : 'Ver la demo de Corte'}</a>
     </video>
-    <div class="lab-info">
+    <div id="corte-details" class="lab-info">
       <h3 id="corte-title">{en ? 'Corte — Product demo' : 'Corte — Demo de producto'}</h3>
       <p>{en ? 'An animated demo for a fictional video review app. A comment on a specific frame leads to an edit, a new version and final approval. I conceived and directed the piece, shaping the interface, visual story and pacing. I produced it in Remotion with help from Codex.' : 'Demo animada de una app ficticia para revisar montajes. A partir de un comentario en un fotograma, la pieza muestra cómo se revisa el cambio y se aprueba la nueva versión. Concebí y dirigí la demo, definiendo la interfaz, el guion visual y el ritmo del montaje. La produje en Remotion con ayuda de Codex.'}</p>
       <p><strong>{en ? 'My role' : 'Mi rol'}</strong> {en ? "· Concept, creative direction and editing" : "· Concepto, dirección creativa y montaje"}<br />
@@ -23,11 +26,14 @@ const services = [
     </div>
   </article>
   <article class="lab-card corte-card trayecto-card" aria-labelledby="trayecto-title">
-    <video controls playsinline preload="none" poster="/uploads/trayecto-portada.jpg" aria-label={en ? 'Trayecto explainer' : 'Explicador Trayecto'}>
+    <button class="lab-toggle" type="button" aria-expanded="false" aria-controls="trayecto-preview trayecto-details">
+      {en ? 'Trayecto — From Metro Map to Calendar' : 'Trayecto — Del metro al calendario'}<span aria-hidden="true">▾</span>
+    </button>
+    <video id="trayecto-preview" controls playsinline preload="none" poster="/uploads/trayecto-portada.jpg" aria-label={en ? 'Trayecto explainer' : 'Explicador Trayecto'}>
       <source src="/uploads/trayecto.mp4" type="video/mp4" />
       <a href="/uploads/trayecto.mp4">{en ? 'Watch Trayecto' : 'Ver Trayecto'}</a>
     </video>
-    <div class="lab-info">
+    <div id="trayecto-details" class="lab-info">
       <h3 id="trayecto-title">{en ? 'Trayecto — From Metro Map to Calendar' : 'Trayecto — Del metro al calendario'}</h3>
       <p>{en ? 'An animated explainer about the time we spend commuting. Using a 45-minute commute each way over 220 days as an example, a metro line turns into a calendar to show how it adds up: 330 hours, or almost two full weeks.' : 'Un explicador animado sobre el tiempo que pasamos yendo y volviendo del trabajo. Con un ejemplo de 45 minutos por trayecto durante 220 días, una línea de metro se transforma en un calendario para mostrar cuánto suma ese viaje: 330 horas, casi dos semanas completas.'}</p>
       <p><strong>{en ? 'My role' : 'Mi rol'}</strong> {en ? "· Concept, creative direction and editing" : "· Concepto, dirección creativa y montaje"}<br />
@@ -40,7 +46,38 @@ const services = [
   <div class="service-grid">{services.map(([num,title,description]) => <article><span>{num} /</span><h3>{title}</h3><p>{description}</p></article>)}</div>
   <a class="button button-primary" href="#contact">{en ? 'Let’s talk about your project ↗' : 'Hablemos de tu proyecto ↗'}</a>
 </section>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.lab-toggle').forEach((button) => {
+    button.addEventListener('click', () => {
+      const wasExpanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!wasExpanded));
+      if (wasExpanded) button.parentElement?.querySelector('video')?.pause();
+    });
+  });
+</script>
 <style>
+.lab-toggle { display: none; }
+@media (max-width: 620px) {
+  #motion-lab { padding-block: 36px; }
+  #motion-lab .studio-heading { grid-template-columns: 1fr; gap: 12px; margin-bottom: 18px; }
+  .lab-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px;
+    border: 0;
+    background: var(--surface);
+    color: var(--text);
+    font: 700 1rem var(--font-display);
+    text-align: left;
+    cursor: pointer;
+  }
+  .lab-toggle[aria-expanded="false"] ~ :is(video, .lab-info) { display: none; }
+  .lab-toggle[aria-expanded="true"] span { transform: rotate(180deg); }
+  .lab-toggle ~ .lab-info h3 { font-size: 1.25rem; }
+}
+
 .corte-card{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center;margin-bottom:16px}
 .corte-card video{display:block;width:100%;aspect-ratio:16/9;background:#191c18}
 .trayecto-card video{aspect-ratio:9/16;width:min(100%,290px);justify-self:center;object-fit:contain}
