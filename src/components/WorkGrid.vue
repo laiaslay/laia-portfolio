@@ -66,16 +66,17 @@ const featuredProjects = [
     credit: en ? 'Editing a vertical brand video' : 'Edición de una pieza de marca en vertical',
   },
   {
-    slug: 'crisalide-test-03',
-    title: en ? 'Retratadas and Mucho Texto' : 'Retratadas y Mucho Texto',
-    credit: en ? 'Video podcast editing showreel' : 'Showreel de edición de videopodcast',
+    slug: 'retratadas-mariang',
+    poster: '/uploads/retratadas-mariang-portada.jpg',
+    title: 'Retratadas · Mariang',
+    credit: en ? 'Editing a vertical podcast clip' : 'Edición de un corte vertical de podcast',
   },
 ].flatMap((item) => {
   const project = props.projects.find((entry) => entry.url.endsWith('/' + item.slug + '/'));
   if (!project) return [];
-  const preview = project.videoUrl?.includes('res.cloudinary.com/')
+  const preview = item.poster ?? (project.videoUrl?.includes('res.cloudinary.com/')
     ? project.videoUrl.replace(/\.mp4$/, '.jpg')
-    : project.thumbnail;
+    : project.thumbnail);
   return [{ ...item, project, preview }];
 });
 
@@ -614,7 +615,7 @@ onBeforeUnmount(() => {
 <style scoped>
 .featured-work{margin-bottom:28px}
 .featured-work h3{margin:0 0 12px;font:700 .85rem var(--font-mono);text-transform:uppercase;letter-spacing:.1em}
-.featured-work-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.7fr);align-items:start;gap:16px}
+.featured-work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:16px}
 .featured-work-card{display:block;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);text-decoration:none}
 .featured-work-card:is(:hover,:focus-visible){border-color:var(--accent-secondary)}
 .featured-work-image{position:relative;aspect-ratio:9/16;background:var(--bg-soft)}
@@ -624,8 +625,10 @@ onBeforeUnmount(() => {
 .featured-work-copy{display:grid;gap:4px;padding:12px}
 .featured-work-copy span{color:var(--muted);font-size:.85rem}
 @media(max-width:650px){
-  .featured-work-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .featured-work-card-horizontal{grid-column:1 / -1}
+  .featured-work-grid{gap:8px}
+  .featured-work-copy{padding:8px;overflow-wrap:anywhere}
+  .featured-work-copy strong{font-size:.85rem}
+  .featured-work-copy span{font-size:.75rem}
 }
 
 .retro-player{padding:0;border:1px solid #c9b6ff;border-radius:8px;width:min(760px,94vw);max-height:92dvh;background:var(--surface);color:var(--text);box-shadow:0 24px 100px #0009;overflow:auto}
