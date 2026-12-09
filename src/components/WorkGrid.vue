@@ -119,7 +119,7 @@ const workSections = computed<WorkSection[]>(() => {
  const groups: WorkSectionConfig[] = [
   {id:'social',title:'Social',order:1,summary:en ? 'Video production and editing for social media.' : 'Edición y realización de contenido digital para redes sociales.'},
   {id:'podcast',title:'Podcast',order:2,summary:en ? 'Podcast editing and vertical cutdowns.' : 'Edición de podcast y adaptación a piezas verticales.'},
-  {id:'3d',title:'3D',order:3,summary:en ? 'Personal projects and coursework in 3D.' : 'Proyectos personales y de formación en 3D.'}
+  {id:'3d',title:'3D',order:3,summary:en ? 'Personal projects' : 'Proyectos personales'}
  ];
  return groups.map(group=>{
   const projects = props.projects.filter(p=>{
