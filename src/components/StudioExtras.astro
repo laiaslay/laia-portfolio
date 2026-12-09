@@ -29,6 +29,18 @@ const services = [
       <strong>{en ? 'Tools' : 'Herramientas'}</strong> {en ? "· Remotion and Codex (AI)" : "· Remotion y Codex (IA)"}</p>
     </div>
   </article>
+  <article class="lab-card corte-card trayecto-card" aria-labelledby="trayecto-title">
+    <video controls playsinline preload="none" poster="/uploads/trayecto-portada.jpg" aria-label={en ? 'Trayecto explainer' : 'Explicador Trayecto'}>
+      <source src="/uploads/trayecto.mp4" type="video/mp4" />
+      <a href="/uploads/trayecto.mp4">{en ? 'Watch Trayecto' : 'Ver Trayecto'}</a>
+    </video>
+    <div class="lab-info">
+      <h3 id="trayecto-title">{en ? 'Trayecto — From Metro Map to Calendar' : 'Trayecto — Del metro al calendario'}</h3>
+      <p>{en ? 'An animated explainer about the time we spend commuting. Using a 45-minute commute each way over 220 days as an example, a metro line turns into a calendar to show how it adds up: 330 hours, or almost two full weeks.' : 'Un explicador animado sobre el tiempo que pasamos yendo y volviendo del trabajo. Con un ejemplo de 45 minutos por trayecto durante 220 días, una línea de metro se transforma en un calendario para mostrar cuánto suma ese viaje: 330 horas, casi dos semanas completas.'}</p>
+      <p><strong>{en ? 'My role' : 'Mi rol'}</strong> {en ? "· Concept, creative direction and editing" : "· Concepto, dirección creativa y montaje"}<br />
+      <strong>{en ? 'Tools' : 'Herramientas'}</strong> {en ? "· Remotion and Codex (AI)" : "· Remotion y Codex (IA)"}</p>
+    </div>
+  </article>
   <div class="lab-grid">
     {experiments.map((item, i) => <article class="lab-card">
       <div class:list={['lab-art', item.style]} aria-hidden="true"><span class="lab-index">TEST_0{i+1}</span><span class="lab-symbol">{['CUT','ON AIR','FORM','≋','◈'][i]}</span><span class="lab-state">CONCEPT / 2026</span></div>
@@ -44,6 +56,7 @@ const services = [
 <style>
 .corte-card{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);align-items:center;margin-bottom:16px}
 .corte-card video{display:block;width:100%;aspect-ratio:16/9;background:#191c18}
+.trayecto-card video{aspect-ratio:9/16;width:min(100%,290px);justify-self:center;object-fit:contain}
 .corte-card .lab-info p + p{margin-top:12px}
 @media(max-width:850px){.corte-card{grid-template-columns:1fr}}
 
