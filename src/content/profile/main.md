@@ -80,7 +80,7 @@ timelineItems:
   - date: Formación
     title: Cine digital, guion y VFX
     text: SAE Institute Barcelona, Showrunners, certificaciones Blackmagic Design y
-      especialización VFX en curso.
+      especialización en VFX.
 contactEyebrow: Contacto
 linkedinLabel: LinkedIn ↗
 emailCtaLabel: Escribir ↗

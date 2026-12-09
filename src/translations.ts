@@ -77,7 +77,7 @@ export function localizeProfile(profile: Profile, locale: Locale): Profile {
     timelineItems: [
       { date: '2025 — present', title: 'Crisàlide', text: 'Producing and editing video for social media.' },
       { date: '2023 - 2026', title: 'Código Nuevo', text: 'Editing videos for social media and podcasts.' },
-      { date: 'Training', title: 'Digital filmmaking, screenwriting and VFX', text: 'SAE Institute Barcelona, Showrunners, Blackmagic Design certifications and ongoing VFX training.' },
+      { date: 'Training', title: 'Digital filmmaking, screenwriting and VFX', text: 'SAE Institute Barcelona, Showrunners, Blackmagic Design certifications and completed VFX training.' },
     ],
     contactEyebrow: 'Contact', emailCtaLabel: 'Email me ↗', footerNote: 'Video editing',
     projectBackLabel: 'Back to work', projectClientLabel: 'Client', projectRoleLabel: 'Role',
