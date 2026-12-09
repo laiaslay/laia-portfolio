@@ -615,9 +615,9 @@ onBeforeUnmount(() => {
 </template>
 <style scoped>
 .featured-work{margin-bottom:28px}
-.featured-work h3{margin:0 0 12px;font:700 .85rem var(--font-mono);text-transform:uppercase;letter-spacing:.1em}
-.featured-work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:16px}
-.featured-work-card{display:block;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);text-decoration:none}
+.featured-work h3{margin:0 0 12px;font:700 .9775rem var(--font-mono);text-transform:uppercase;letter-spacing:.1em}
+.featured-work-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;justify-items:center;gap:16px}
+.featured-work-card{display:block;width:88%;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);text-decoration:none}
 .featured-work-card:is(:hover,:focus-visible){border-color:var(--accent-secondary)}
 .featured-work-image{position:relative;aspect-ratio:9/16;background:var(--bg-soft)}
 .featured-work-card-horizontal .featured-work-image{aspect-ratio:16/9}
@@ -627,6 +627,7 @@ onBeforeUnmount(() => {
 .featured-work-copy span{color:var(--muted);font-size:.85rem}
 @media(max-width:650px){
   .featured-work-grid{gap:8px}
+  .featured-work-card{width:96%}
   .featured-work-copy{padding:8px;overflow-wrap:anywhere}
   .featured-work-copy strong{font-size:.85rem}
   .featured-work-copy span{font-size:.75rem}
